@@ -12,36 +12,49 @@
  },
  "skills": [
   {
-   "group": "Code",
+   "group": "Languages",
    "items": [
     "Swift",
-    "TypeScript / JavaScript",
+    "TypeScript",
+    "JavaScript",
     "Python",
     "Java",
-    "C / C++",
-    "SQL"
+    "C",
+    "C++",
+    "SQL",
+    "GDScript",
+    "Slang"
    ]
   },
   {
-   "group": "Build",
+   "group": "Engines & frameworks",
    "items": [
     "SpriteKit",
     "SwiftUI",
+    "Godot",
+    "Unreal Engine",
     "Three.js",
-    "Godot / GDScript",
     "React",
+    "Next.js",
+    "Node.js",
+    "WebSockets",
     "Flask",
-    "Unreal / Blueprint"
+    "SQLAlchemy",
+    "Supabase",
+    "Firebase"
    ]
   },
   {
-   "group": "Practice",
+   "group": "AI & data",
    "items": [
-    "Gameplay systems",
-    "Content tools",
-    "Prototyping",
-    "Build validation",
-    "Feedback iteration"
+    "PyTorch",
+    "scikit-learn",
+    "CatBoost",
+    "pandas",
+    "NumPy",
+    "LLM agents",
+    "MCP",
+    "Local LLMs"
    ]
   },
   {
@@ -49,9 +62,11 @@
    "items": [
     "Git",
     "Xcode",
-    "MCP",
-    "Unix / GCC / Vim",
-    "Slang",
+    "TestFlight",
+    "Unix",
+    "Jupyter",
+    "Remotion",
+    "ffmpeg",
     "Cinema 4D"
    ]
   }

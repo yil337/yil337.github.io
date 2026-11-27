@@ -288,29 +288,42 @@ export function createScreens(content, site, about = {}) {
       c.fillStyle = GREEN; c.fillRect(x + 14, S.y + S.h - 30, S.w - 28, 8);
     }
   }
+  // Skills: every group from data/about.json as solid tags. The type is set as large as lets the whole list fit, and
+  // the groups are spread down the sheet, so the print is full whether the list is short or long.
   function skills() {
     const { c, w } = surf.IMG_skills;
     printHead(c, w, 'SKILLS');
-    let y = 250;
-    const tag = (text, x, hollow, measureOnly) => { // a hard-cornered tag: solid for what I work in, an outline for foundations
-      c.font = `32px ${PIX}`;
-      const tw = c.measureText(text).width + 36;
-      if (measureOnly) return tw;
-      if (hollow) { c.strokeStyle = PINK; c.lineWidth = 4; c.strokeRect(x + 2, y - 40, tw - 4, 52); c.fillStyle = PINK; } else { c.fillStyle = PINK; c.fillRect(x, y - 42, tw, 56); c.fillStyle = '#f3ead2'; }
-      c.fillText(text, x + 18, y - 3);
-      return tw;
+    const groups = about.skills || [], X0 = 60, X1 = 948, TOP = 256, BOTTOM = 1392 - 70;
+    const plan = (fs) => { // where every tag goes at this type size
+      c.font = `${fs}px ${PIX}`;
+      const padX = Math.round(fs * 0.56), gap = Math.round(fs * 0.44), h = Math.round(fs * 1.72), pitch = h + Math.round(fs * 0.38), label = Math.round(fs * 1.95);
+      const rows = groups.map((g) => {
+        const out = [[]];
+        let x = X0;
+        for (const t of g.items || []) {
+          const tw = c.measureText(t).width + padX * 2;
+          if (x + tw > X1 && x > X0) { out.push([]); x = X0; }
+          out[out.length - 1].push([t, x, tw]);
+          x += tw + gap;
+        }
+        return out;
+      });
+      return { fs, padX, h, pitch, label, rows, total: rows.reduce((sum, r) => sum + label + r.length * pitch, 0) };
     };
-    for (const g of about.skills || []) {
-      c.fillStyle = PGREEN; c.font = `36px ${PIX}`; c.fillText(g.group.toUpperCase(), 60, y);
-      y += 66;
-      let x = 60;
-      for (const [text, hollow] of (g.items || []).map((t) => [t, false])) {
-        const tw = tag(text, x, hollow, true);
-        if (x + tw > 948 && x > 60) { x = 60; y += 68; }
-        x += tag(text, x, hollow) + 14;
+    let p = plan(34);
+    while (p.total + (groups.length - 1) * 34 > BOTTOM - TOP && p.fs > 22) p = plan(p.fs - 1);
+    const between = Math.min(90, (BOTTOM - TOP - p.total) / Math.max(1, groups.length - 1));
+    let y = TOP;
+    groups.forEach((g, i) => {
+      c.fillStyle = PGREEN; c.font = `${Math.round(p.fs * 1.14)}px ${PIX}`; c.fillText(g.group.toUpperCase(), X0, y + p.fs);
+      y += p.label;
+      c.font = `${p.fs}px ${PIX}`;
+      for (const row of p.rows[i]) {
+        for (const [t, x, tw] of row) { c.fillStyle = PINK; c.fillRect(x, y, tw, p.h); c.fillStyle = '#f3ead2'; c.fillText(t, x + p.padX, y + p.h * 0.7); }
+        y += p.pitch;
       }
-      y += 96;
-    }
+      y += between;
+    });
   }
   async function poster(name, slug, file) {
     const { c, w, h } = surf[name];

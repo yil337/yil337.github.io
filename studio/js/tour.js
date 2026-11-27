@@ -30,7 +30,9 @@ const BOT = {
   intro: { d: 1.55, x: 0.0, y: 0.12, s: 1.2 }, intro2: { d: 1.45, x: -0.56, y: 0.2, s: 1.0 },
   games: { d: 1.1, x: 0.82, y: -0.66, s: 0.5 }, board: { d: 0.9, x: 0.82, y: -0.72, s: 0.45 },
   screen: { d: 0.9, x: 0.8, y: -0.54, s: 0.5 }, city: { d: 0.8, x: 0.8, y: -0.04, s: 0.45 },
-  edu: { d: 0.8, x: 0.8, y: 0.5, s: 0.5 }, courses: { d: 0.85, x: -0.88, y: -0.72, s: 0.5, w: 0.3, nx: 0, ny: -0.3 }, // w: what I say keeps to this share of the view's width, clear of the cards skills: { d: 0.8, x: 0.78, y: -0.1, s: 0.5 }, pano: { d: 1.25, x: -0.5, y: -0.26, s: 0.8 },
+  edu: { d: 0.8, x: 0.8, y: 0.5, s: 0.5 }, skills: { d: 0.8, x: 0.78, y: -0.1, s: 0.5 }, pano: { d: 1.25, x: -0.5, y: -0.26, s: 0.8 },
+  // w: what I say keeps to this share of the view's width, clear of the cards. nx, ny: its place in an upright window.
+  courses: { d: 0.85, x: -0.88, y: -0.72, s: 0.5, w: 0.3, nx: 0, ny: -0.3 },
 };
 // Where the caption layer (title, role, summary) floats at a stop: d metres ahead, centre x and y, width as a share of the view.
 const CAP = {
@@ -105,10 +107,11 @@ export function buildTour(content) {
     { stop: 'courses', kind: 'courses', label: 'Coursework', mood: 'happy',
       say: ['These are the courses behind the work.', 'Computer graphics, machine learning, and a data-science project that predicts which games become hits.', 'Algorithms and data structures, optimization, and computing in the arts, where the code is the medium.'] },
     { stop: 'skills', kind: 'skills', label: 'Skills',
-      say: ['My toolkit.', 'Swift, TypeScript, Python, Java, C and C++. SpriteKit, Three.js, Godot, SwiftUI and React.', 'And when the tool I need doesn’t exist, I build it.'] },
+      say: ['This is what I build with.', 'Swift, TypeScript and Python most days. Java, C and C++ when the job calls for them.', 'Game engines, app and web frameworks, and an AI and data stack on top.'] },
     { stop: 'pano', label: 'The whole room', contact: true, mood: 'happy', pan: 'spin', cue: 'Scroll on to start over',
-      say: ['That’s my world.', 'If you make games, I’d love to make them with you.', 'Say hello.'] },
+      say: ['That’s my world.', 'I love imagining things and making them real.', 'Say hello.'] },
   ].filter((b) => !b.card || content[b.card]);
+  for (const b of beats) if (!BOT[b.stop]) console.warn(`tour: no guide position for the stop "${b.stop}"; it falls back to the games corner`); // a stop silently lost its place once
   beats.forEach((b, i) => { b.i = i; b.bot = BOT[b.stop] || BOT.games; b.cap = b.card ? CAP[b.stop] : null; });
   const groups = {}; // the counter on the caption counts pieces of work, not beats
   for (const b of beats) if (b.card) { const g = (groups[b.label] ||= []); if (!g.includes(b.card)) g.push(b.card); }
