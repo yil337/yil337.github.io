@@ -15,12 +15,12 @@ export const COURSES = GROUPS[3][1];
 // to be striking and to say the subject at a glance; none of them is my own work, and each card credits its picture
 // (sources and licences: assets_src/coursework/; cut to shape by tools/course_art.py).
 export const COURSE_CARDS = {
-  'graphics-studies': { img: 'assets/shots/course-graphics.jpg', code: 'CSE 167 · Fall 2026', credit: 'Render: Mehrshad Noorollahi · Unsplash' },
-  'machine-learning': { img: 'assets/shots/course-machine-learning.jpg', code: 'CSE 151A · Spring 2026', credit: 'Photo: Julia Taubitz · Unsplash' },
-  'game-sales-proposal': { img: 'assets/shots/course-game-sales.jpg', code: 'COGS 108 · Winter 2026', note: 'Final project: predicting hit games', credit: 'Photo: Dan Butler · Pexels' }, // the finished final project, not a proposal
-  'programming-studies': { img: 'assets/shots/course-programming.jpg', code: 'CSE 12 · CSE 100R · CSE 101', credit: 'Photo: Syirwan Ainu · Pexels' },
-  'quantitative-studies': { img: 'assets/shots/course-optimization.jpg', code: 'MATH 173A · Fall 2025', credit: 'Photo: Egor Komarov · Pexels' },
-  'computing-arts': { img: 'assets/shots/course-computing-arts.jpg', code: 'VIS 142 · VIS 41 · VIS 159', credit: 'Image: Conny Schneider · Unsplash' },
+  'graphics-studies': { img: 'assets/shots/course-graphics.jpg', code: 'CSE 167 · Fall 2026', credit: 'Render: Rohit Choudhari · Unsplash' },
+  'machine-learning': { img: 'assets/shots/course-machine-learning.jpg', code: 'CSE 151A · Spring 2026', credit: 'Render: Ecliptic Graphic · Unsplash' },
+  'game-sales-proposal': { img: 'assets/shots/course-game-sales.jpg', code: 'COGS 108 · Winter 2026', note: 'Final project: predicting hit games', credit: 'Render: BoliviaInteligente · Unsplash' }, // the finished final project, not a proposal
+  'programming-studies': { img: 'assets/shots/course-programming.jpg', code: 'CSE 12 · CSE 100R · CSE 101', credit: 'Render: Hirzul Maulana · Unsplash' },
+  'quantitative-studies': { img: 'assets/shots/course-optimization.jpg', code: 'MATH 173A · Fall 2025', credit: 'Render: Mahmoud Ramadan · Pexels' },
+  'computing-arts': { img: 'assets/shots/course-computing-arts.jpg', code: 'VIS 142 · VIS 41 · VIS 159', credit: 'Image: Glitch Lab App · Unsplash' },
 };
 // Where the six cards sit at the foot of the education print, in the pixels of its 1008 x 1392 picture.
 export const EDU_SLOTS = { x: 60, y: 1064, w: 128, h: 190, gap: 24, W: 1008, H: 1392 };
