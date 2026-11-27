@@ -1,0 +1,988 @@
+[
+  {
+    "slug": "z-squad",
+    "name": "Z Squad",
+    "category": "games",
+    "role": "Solo designer & developer",
+    "status": "Pre-orders open · Launch scheduled Dec 3, 2026",
+    "stack": "Swift / SpriteKit / Content tools",
+    "image": "zsquad-hero.png",
+    "summary": "An iOS zombie-survival roguelite connecting squad combat, procedural cities, scavenging and a home camp. I own the full journey: design, art and sound, engineering, production tools, release preparation and player outreach.",
+    "links": [
+      [
+        "Play the TestFlight beta",
+        "https://testflight.apple.com/join/SgVKM8cQ"
+      ],
+      [
+        "Visit Z Squad",
+        "https://zsquad.app/"
+      ],
+      [
+        "Watch the trailer",
+        "https://youtu.be/5ckCKPOIuLA"
+      ]
+    ],
+    "sections": [
+      [
+        "From concept to release",
+        "I have been developing Z Squad since September 2024. As its solo creator, I connect the game’s rules, art and sound production, programming and engineering with the work required to reach players: TestFlight, App Store Connect, privacy pages, store artwork, trailers, advertising preparation and Apple featuring submissions."
+      ],
+      [
+        "A reason to keep playing",
+        "City expeditions combine pursuit, scavenging, squad recruitment and resource decisions. The home camp provides preparation, progression and a sense of belonging. In one progression iteration, I moved from 10 to 30 milestones while keeping the total experience requirement, bringing the next achievable goal closer; later iterations continued to change the economy."
+      ],
+      [
+        "Tools built for this game",
+        "I built a dedicated browser-based production environment that evolves with the game. It covers layered rooms, object placement and collision, character and weapon editing, animation previews, composite furniture and buildings, home layouts, sound synthesis and sequencing. JSON and Swift exports connect authoring to the actual game."
+      ],
+      [
+        "From editor to playable space",
+        "Room data separates floors, walls, frames and furniture, with reusable content and room-specific overrides. A collision option in the editor changes how a placed object behaves in the game; room-specific frames allow different entrances without duplicating every interior. These are tools for revising playable spaces, not just making pictures."
+      ],
+      [
+        "Systems that support the experience",
+        "I implemented companion behavior, combat, procedural environments and local two-player co-op. I also work on the less visible details: line-of-sight queries, state ownership, and keeping cached interface state consistent when its nodes are rebuilt. Feedback is layered by purpose—rewards, new content, important notices and failed actions do not all need the same effect."
+      ],
+      [
+        "Feedback and reaching players",
+        "I have contacted more than 100 gaming creators and media contacts and manage the official X, YouTube, TikTok, Reddit and Discord channels. These conversations informed livelier, more humorous NPC interactions and trailers tailored to different platforms, audiences and gameplay features. Outreach is an ongoing part of the work, not a count of completed promotional partnerships."
+      ],
+      [
+        "Release status",
+        "Preorders are open, with a worldwide App Store launch planned for December 3, 2026. The TestFlight beta, official website and trailer are linked above."
+      ]
+    ],
+    "gallery": [
+      [
+        "zsquad-shot-01.jpg",
+        "Squad recruitment and combat"
+      ],
+      [
+        "zsquad-shot-02.jpg",
+        "Escaping the advancing horde"
+      ],
+      [
+        "zsquad-shot-03.jpg",
+        "Interactive objects and environmental actions"
+      ],
+      [
+        "zsquad-shot-04.jpg",
+        "Room exploration and scavenging"
+      ],
+      [
+        "zsquad-shot-05.jpg",
+        "Different city blocks and hazards"
+      ],
+      [
+        "zsquad-shot-06.jpg",
+        "Special enemy encounters"
+      ],
+      [
+        "zsquad-shot-07.jpg",
+        "Boss encounters"
+      ],
+      [
+        "zsquad-shot-08.jpg",
+        "Choices during a run"
+      ],
+      [
+        "zsquad-shot-09.jpg",
+        "Home camp and preparation"
+      ]
+    ]
+  },
+  {
+    "slug": "escape-the-horde",
+    "name": "Escape the Horde",
+    "category": "games",
+    "role": "Designer & developer",
+    "status": "Evolving multiplayer prototype",
+    "stack": "TypeScript / Three.js / WebSockets",
+    "image": "escape-cover.png",
+    "summary": "An asymmetric survival game where survivors explore and escape while an opponent commands an infected force. I connect the rules, spaces and multiplayer systems with custom real-time shading, lighting and character animation.",
+    "links": [
+      [
+        "Play the browser demo",
+        "https://dead-air-submission.onrender.com/?style=comic&palette=story&cast=3d"
+      ]
+    ],
+    "sections": [
+      [
+        "Different roles, different decisions",
+        "Survivors and the infected commander share a manor but have different information, resources and kinds of control. My work connects escape objectives, spatial exploration, sound, squad commands and direct possession into an asymmetric contest."
+      ],
+      [
+        "Information is part of the level",
+        "Exploration reveals useful space and routes while sound can give the opposing side a clue. In the current development version, unexplored map areas stay hidden and sound cues do not directly reveal a survivor’s identity. The level shapes what each side can know and how confidently it can act."
+      ],
+      [
+        "AI that respects player intent",
+        "Commanded units must hold when told to hold, rather than abandon a plan as soon as they notice an opponent. Survivor teammates balance escorting, assigned tasks, limited ammunition and the risk of opening fire. These rules support player control and understandable consequences."
+      ],
+      [
+        "Design and implementation",
+        "I work across the rules and their implementation in TypeScript, Three.js and Node/WebSocket multiplayer, including shared state, AI, scene integration, interface and feedback. The project is a working prototype undergoing iteration and testing."
+      ],
+      [
+        "Building the visual world",
+        "In the evolving local build, I integrate 3D models, materials and skeletal animation with custom surface shading and depth-based contours. Scene-aware lighting accounts for rooms, floors, occlusion, flashlights and power states, connecting the visual treatment to the space and its gameplay."
+      ],
+      [
+        "Choosing how characters are rendered",
+        "For distant crowds, I bake character poses into position and normal textures and interpolate them in an instanced rendering path. Nearby and action-focused characters retain skeletal animation. The two paths let me choose an animation representation according to a character’s distance and role in the scene."
+      ],
+      [
+        "A rendering study built around the game",
+        "A dedicated local study environment compares visual treatments on the game’s assets, including ink-like shading, outlines and stop-motion poses. It also renders multi-direction sprite atlases from animated models. This lets me explore visual identity through working implementations while keeping the gameplay project as the context."
+      ],
+      [
+        "Version and development status",
+        "The earlier Escape the Horde prototype supported 2–3 players. Current local development, under the name DEAD AIR, explores a 1v4 format with AI filling empty roles. The images and public demo on this page are retained as earlier work; full remote multiplayer validation for the current version remains ongoing."
+      ]
+    ],
+    "gallery": [
+      [
+        "escape-prep.png",
+        "Earlier prototype: Preparing the horde: limited resources make deployment a decision."
+      ],
+      [
+        "escape-roster.png",
+        "Earlier prototype: Roster and guard-radius controls for the opposing side."
+      ]
+    ],
+    "media_note": "Images show an earlier Escape the Horde prototype. The current local development version is called DEAD AIR; the linked demo may represent an earlier build."
+  },
+  {
+    "slug": "partybox",
+    "name": "PartyBox",
+    "category": "games",
+    "role": "Game design & development",
+    "status": "iOS prototype",
+    "stack": "SwiftUI / Social play / Bilingual content",
+    "image": "party-01-home.png",
+    "summary": "Eight party-game modes for a shared iPhone: writing, drawing, improv and voting, with private handoffs and a session-wide leaderboard.",
+    "links": [],
+    "sections": [
+      [
+        "One phone, a whole group",
+        "I am building a collection around the social experience of sharing one device: everyone needs to know when to act, private answers must stay private, and waiting should not break participation. The eight modes connect writing, drawing, improvisation and voting through common handoffs, feedback and session results."
+      ],
+      [
+        "Private turn-taking",
+        "I designed private handoff screens for a shared iPhone. Each handoff identifies the next player before revealing their prompt or input, keeping the previous player’s answer hidden."
+      ],
+      [
+        "Voting & scoring",
+        "I refined voting confirmation to reduce accidental choices, handled conflicting answers, and adjusted scoring for odd-sized voting groups. Input length, timers and participation limits vary with the activity. The purpose is to keep the rules readable and the session fair across different group sizes."
+      ],
+      [
+        "Session flow",
+        "Another-round flows and a session-wide leaderboard connect the eight modes. I adapted familiar party-game formats for one shared device, with bilingual prompts and instructions, then refined the handoffs, voting and scoring."
+      ],
+      [
+        "Social play",
+        "The modes use hidden information, player-written answers, voting and performance. Each activity has different requirements for timers, input limits and who participates. I adapted the interaction flow to those differences instead of applying one sequence to every game."
+      ]
+    ],
+    "gallery": [
+      [
+        "party-02-pass.png",
+        "A private handoff protects the next player’s information."
+      ],
+      [
+        "party-03-write.png",
+        "Writing prompts turn individual input into shared entertainment."
+      ],
+      [
+        "party-04-fact.png",
+        "Answers, bluffing and voting create a social decision."
+      ]
+    ]
+  },
+  {
+    "slug": "subscription-sentinel",
+    "name": "Subscription Sentinel",
+    "category": "software",
+    "role": "iOS developer",
+    "status": "Available on the App Store",
+    "stack": "SwiftUI / Vision / On-device processing",
+    "image": "sentinel.png",
+    "summary": "An iOS subscription manager with receipt scanning and renewal reminders, published on the App Store.",
+    "links": [
+      [
+        "View on the App Store",
+        "https://apps.apple.com/us/app/subscription-sentinel/id6791883670"
+      ],
+      [
+        "Product support",
+        "https://yil337.github.io/subscription-sentinel/support.html"
+      ],
+      [
+        "Project overview",
+        "https://github.com/yil337/subscription-sentinel"
+      ]
+    ],
+    "sections": [
+      [
+        "The published app",
+        "Subscription Sentinel helps organize recurring payments and surface upcoming renewals. I built and shipped the iOS app, working across receipt import, reminders, native interface flows and release preparation."
+      ],
+      [
+        "The complete user task",
+        "The product connects discovering a recurring charge, reviewing imported information, seeing the next renewal, and deciding what to keep or cancel. I built the native flows and supporting data, notifications and purchase logic around that whole task. Cancellation links provide guidance; they do not automatically cancel a third-party service."
+      ],
+      [
+        "Receipt import & fallbacks",
+        "The local receipt-import implementation combines Vision OCR with structured on-device model extraction when supported. Heuristic parsing handles devices without the model and cases where extraction fails."
+      ],
+      [
+        "Native iOS implementation",
+        "The development work spans native data storage and notification scheduling, with attention to upcoming renewal dates and the system’s notification budget. The App Store link opens the currently published product; the on-device extraction pipeline describes the local development implementation."
+      ],
+      [
+        "Reliable behavior across devices",
+        "The development implementation handles currency values explicitly, orders reminders within the system notification budget, and supports review and correction before importing receipt data. Widgets, shared app data and platform-capability fallbacks are part of making the information useful outside a single screen."
+      ]
+    ],
+    "gallery": []
+  },
+  {
+    "slug": "multitrace",
+    "name": "MultiTrace",
+    "category": "ai",
+    "role": "Interactive product prototype",
+    "status": "Frontend simulation · Sample data",
+    "stack": "Evidence graphs / Agent workflows / Human review",
+    "image": "multitrace.png",
+    "summary": "An interactive frontend demo of a proposed seven-role AI investigation workflow, with sample evidence, evidence graphs and human review steps.",
+    "links": [
+      [
+        "Explore the live prototype",
+        "https://yil337.github.io/multitrace-demo/"
+      ],
+      [
+        "View GitHub project",
+        "https://github.com/yil337/multitrace-demo"
+      ]
+    ],
+    "sections": [
+      [
+        "Investigation workflow",
+        "Built for a Deloitte competition, MultiTrace presents evidence collection, specialist analysis and review as a navigable workflow. The interface shows each role’s responsibilities and the handoffs between stages."
+      ],
+      [
+        "Evidence & human review",
+        "The demo connects sample evidence to an evidence graph and human review points. Visitors can inspect the proposed investigation flow and the information supporting each stage."
+      ],
+      [
+        "Demo scope",
+        "The linked demo is an interactive frontend simulation using sample data. It makes the proposed seven-role workflow tangible, with evidence graphs and human review points that a visitor can explore."
+      ]
+    ],
+    "gallery": []
+  },
+  {
+    "slug": "couple-test",
+    "name": "Couple-test",
+    "category": "software",
+    "role": "Full-stack product development",
+    "status": "Web project",
+    "stack": "Next.js / TypeScript / Supabase",
+    "image": "couple.png",
+    "summary": "A full-stack quiz website with personal profiles, pairing links and shared comparison reports. Two people answer separately, then view their results together.",
+    "links": [
+      [
+        "Explore the website",
+        "https://couple-test.pages.dev/"
+      ],
+      [
+        "View GitHub project",
+        "https://github.com/yil337/Couple-test"
+      ]
+    ],
+    "sections": [
+      [
+        "Quiz, pairing & reports",
+        "The product connects a questionnaire, a personal profile and a paired report. Pairing links let two people contribute separately before seeing a comparison. I worked on the full-stack flow with Next.js, TypeScript and Supabase."
+      ],
+      [
+        "Scoring model",
+        "Weighted scoring organizes answers into a readable report. The value is in making similarities and differences easy to explore. This is an entertainment-oriented rule model, not a clinically validated psychological assessment."
+      ]
+    ],
+    "gallery": []
+  },
+  {
+    "slug": "princess-wardrobe",
+    "name": "Princess Wardrobe",
+    "category": "software",
+    "role": "Product & full-stack development",
+    "status": "Project source available",
+    "stack": "Next.js / React / Firebase",
+    "image": "wardrobe.png",
+    "summary": "A digital wardrobe for clothing photos, outfit planning, wish lists, storage locations and wear-history reports, built with Next.js, React and Firebase.",
+    "links": [
+      [
+        "View GitHub project",
+        "https://github.com/yil337/princess-wardrobe"
+      ]
+    ],
+    "sections": [
+      [
+        "Wardrobe & outfit planning",
+        "Users organize garments with photos, categories and storage locations, combine them into outfits, and track wear history."
+      ],
+      [
+        "Application features",
+        "I implemented clothing and outfit management, wish lists, multiple storage locations and monthly reports with Next.js, React and Firebase. The public repository contains the application source."
+      ],
+      [
+        "From daily choices to useful history",
+        "Clothing, outfits, occasions, wish lists and wear records share one information model. Monthly summaries turn the recorded history into understandable patterns of use. This is full-stack product development with accounts and image/data storage; the summaries are based on recorded data and rules."
+      ]
+    ],
+    "gallery": []
+  },
+  {
+    "slug": "director-murphy",
+    "name": "Director Murphy",
+    "category": "creative",
+    "role": "Writing, direction & production",
+    "status": "Two completed shorts",
+    "stack": "Storyboards / Audio / Remotion",
+    "image": "murphy.png",
+    "summary": "Two AI comedy shorts about a border-collie director. I handle scripts, storyboards, character and voice consistency, sound, and editing with Remotion.",
+    "links": [],
+    "sections": [
+      [
+        "Writing & direction",
+        "Director Murphy tries to get an AI to make melodramatic short films. Misunderstanding, correction and commentary form the comic loop. I developed the scripts and storyboards, then shaped the performance through shot selection, voice, sound and editing."
+      ],
+      [
+        "Character consistency",
+        "A consistent character and voice provide an anchor while the AI-generated scenes change. The work includes character references, production notes and a parameterized Remotion editing workflow. The illustrated portrait shown here is a character reference from the project."
+      ],
+      [
+        "Completed episodes",
+        "Two final episodes are complete, each approximately a minute and a half long. Episode 1 is playable on this page in its original Chinese-language format, with dialogue and on-screen captions."
+      ]
+    ],
+    "gallery": []
+  },
+  {
+    "slug": "zombie-runner",
+    "name": "Zombie Runner",
+    "category": "games",
+    "role": "Independent game developer",
+    "status": "Published on itch.io",
+    "stack": "Godot / GDScript / Signals & state machines",
+    "image": "runner.png",
+    "summary": "A browser-playable Godot survival runner with combat and scavenging, published on itch.io. I used this project to develop my Godot and GDScript skills.",
+    "links": [
+      [
+        "Play on itch.io",
+        "https://yidongdongdongdong.itch.io/zombie-runner"
+      ]
+    ],
+    "sections": [
+      [
+        "Gameplay",
+        "I built movement, enemy threats, combat and scavenging for a survival-runner game."
+      ],
+      [
+        "Godot implementation & release",
+        "I organized gameplay with Godot signals and state machines, wrote the game in GDScript, and exported and published a browser-playable build on itch.io."
+      ]
+    ],
+    "gallery": []
+  },
+  {
+    "slug": "blowbox",
+    "name": "BlowBox",
+    "category": "games",
+    "role": "Interaction design & iOS development",
+    "status": "Archived iOS prototype",
+    "stack": "SwiftUI / AVFoundation / Core Haptics",
+    "summary": "Three breath-controlled iPhone toys: a candle, a dandelion and a balloon game. The balloon turns microphone input into a choice between banking points and risking a burst.",
+    "sections": [
+      [
+        "Three ways to use breath",
+        "The candle responds to blowing, the dandelion disperses seeds, and the balloon converts sustained input into inflation and score. I built the toys as one iOS collection with visual, audio and haptic feedback."
+      ],
+      [
+        "Risk and reward",
+        "The balloon has a randomized burst threshold. Players can bank their current score or keep inflating for more, with local best scores and a share card. Sound, animation and haptics communicate growing tension."
+      ],
+      [
+        "Input iteration",
+        "Device testing showed that the initial spectral-flatness assumption did not reliably identify blowing. I revised detection around an adaptive RMS noise baseline and low-frequency energy, and handled microphone permissions and the audio lifecycle."
+      ],
+      [
+        "Project status",
+        "The implemented three-toy version was archived before App Store submission. The later breath-controlled paper-character concept is a separate proposal, not a shipped feature of BlowBox."
+      ]
+    ],
+    "image": "blowbox-1-home.png",
+    "gallery": [
+      [
+        "blowbox-2-candle.png",
+        "Candle interaction"
+      ],
+      [
+        "blowbox-3-dandelion.png",
+        "Dandelion interaction"
+      ],
+      [
+        "blowbox-4-balloon.png",
+        "Balloon: inflate or bank the score"
+      ]
+    ],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "gitcity",
+    "name": "GitCity",
+    "category": "software",
+    "role": "Product direction & development",
+    "status": "Work in progress · Local prototype",
+    "stack": "Three.js / JavaScript / Git analysis",
+    "summary": "A developer-tool prototype connecting repository structure with Git history and diffs. Stable file locations help users move between a spatial overview and the details of a change.",
+    "sections": [
+      [
+        "Understand a repository as a whole",
+        "GitCity explores a spatial way to read code structure and change. Directories and files keep stable identities so that navigation and comparison can share the same frame of reference. I work on the product direction, interaction and implementation."
+      ],
+      [
+        "Structure, history and details",
+        "The current Repository Atlas prototype uses Vite and Three.js, with Plan and 3D views, file selection, first-parent Git comparisons, rename handling, inline diffs and PNG export. The aim is to connect the overall shape of a repository to the changes a developer needs to inspect."
+      ],
+      [
+        "Iteration and scope",
+        "This remains a local tool in active development. The current implementation and earlier PhantomCity/night-city experiments are stages of the same project; features from different versions should not be assumed to exist together. The gallery preserves earlier visual work."
+      ]
+    ],
+    "image": "gitcity-night.jpg",
+    "gallery": [
+      [
+        "gitcity-click.jpg",
+        "Earlier iteration: The public Click repository sample"
+      ],
+      [
+        "gitcity-export.png",
+        "Earlier iteration: Exported atlas view with metadata and legend"
+      ]
+    ],
+    "links": [],
+    "archive": true,
+    "media_note": "The gallery documents earlier visual iterations of GitCity. Current local development uses the Repository Atlas implementation described below."
+  },
+  {
+    "slug": "horde-alpha",
+    "name": "Horde Alpha",
+    "category": "games",
+    "role": "Gameplay & AI prototyping",
+    "status": "Local Godot prototype",
+    "stack": "Godot / GDScript / Group control",
+    "summary": "An isometric stealth-and-infection strategy prototype. Players direct a zombie group, approach humans from behind and grow the horde through infection.",
+    "sections": [
+      [
+        "Group control",
+        "The player moves a rally point rather than a single character. Nearby zombies follow the anchor, creating a different control problem from direct movement in a conventional action game."
+      ],
+      [
+        "Stealth and escalation",
+        "Human behavior includes patrol, suspicion, investigation, combat and panic. Vision and sound influence reactions; a roar can draw guards away, while frightened civilians can raise alarms."
+      ],
+      [
+        "Infection and objectives",
+        "The prototype connects infection with different unit roles, group commands and mission evaluation. It remains an experimental local build, with no public release linked here."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "travel-planner",
+    "name": "Travel Planner",
+    "category": "software",
+    "role": "Full-stack development",
+    "status": "Local prototype",
+    "stack": "Python / Flask / POI services",
+    "summary": "A web travel-planning prototype that organizes places of interest into rule-based itineraries, with a San Diego fallback dataset.",
+    "sections": [
+      [
+        "Planning flow",
+        "The application combines a Flask web interface, point-of-interest service wrappers and rule-based itinerary organization. Local fallback data supports the planning flow when external place data is unavailable."
+      ],
+      [
+        "Project scope",
+        "The related Travel and travel-planning folders represent versions of one project. The external APIs and a public deployment have not been revalidated, so this is presented as a local software prototype."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "ai-performance",
+    "name": "AI Performance — VIS142",
+    "category": "creative",
+    "role": "Creative coding & performance writing",
+    "status": "Course project",
+    "stack": "Python / Ollama / Generative text",
+    "summary": "A performance-writing experiment in which an AI discovers that it occupies a human body. A Python workflow samples material, calls a local model and saves the generated text.",
+    "sections": [
+      [
+        "The performance premise",
+        "The character notices weight, voice, fingers and unfamiliar surroundings, then responds to the expectations placed on it. The writing uses physical discovery, misunderstandings and objections to human direction."
+      ],
+      [
+        "Generation workflow",
+        "The Python program assembles prompts from categorized material, sends requests to an existing local model through Ollama, and saves responses. It supports previewing the prompt without invoking the model."
+      ],
+      [
+        "Format",
+        "The project includes code, generated text and performance writing for VIS142. It is a creative application of a model, rather than model training; this page documents the material rather than claiming a public performance."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "typography",
+    "name": "Typography — VIS41",
+    "category": "creative",
+    "role": "Typography & layout",
+    "status": "Completed course artwork",
+    "stack": "Type hierarchy / Composition / Iteration",
+    "summary": "A typographic poster built around my writing on flexibility, learning and individual creative work, developed through multiple layout drafts.",
+    "sections": [
+      [
+        "The New Iceberg Theory",
+        "The final poster uses oversized title fragments, smaller narrative blocks and open space to establish a reading hierarchy. The themes include flexibility, happiness and the changing scope of individual work."
+      ],
+      [
+        "Design process",
+        "The course materials include an initial draft, multiple revised layouts, a final poster and an influence analysis. The gallery pairs a draft with the final composition."
+      ]
+    ],
+    "image": "typography-final.png",
+    "gallery": [
+      [
+        "typography-draft.png",
+        "Early layout draft"
+      ],
+      [
+        "typography-final.png",
+        "Final poster: The New Iceberg Theory"
+      ]
+    ],
+    "links": [
+      [
+        "Open the final poster PDF",
+        "/assets/typography-final.pdf"
+      ]
+    ],
+    "archive": true
+  },
+  {
+    "slug": "theatre",
+    "name": "Theatre & Writing",
+    "category": "creative",
+    "role": "Director / Co-writer / Club president",
+    "status": "School productions & university leadership",
+    "stack": "Direction / Scripts / Collaboration",
+    "summary": "My theatre work includes directing About Planet Twenty Three, co-writing Good Luck Design and serving as president of UCSD Chinese Drama Club.",
+    "sections": [
+      [
+        "About Planet Twenty Three",
+        "I directed this school production. The production poster credits me as director, and the archive includes a cast list and performance recordings. This work predates my university club role."
+      ],
+      [
+        "Good Luck Design",
+        "I co-wrote the script with a collaborator. The writing archive includes outlines and script material; this page presents the writing contribution without claiming a completed production."
+      ],
+      [
+        "UCSD Chinese Drama Club",
+        "I have served as club president since September 2025. My creative archive also includes play proposals, staging and prop considerations, and production-planning material."
+      ]
+    ],
+    "image": "theatre-23.png",
+    "gallery": [
+      [
+        "theatre-23.png",
+        "Production poster for About Planet Twenty Three; director credit: 李奕东."
+      ]
+    ],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "graphics-studies",
+    "name": "Computer Graphics",
+    "category": "studies",
+    "role": "Coursework & scene creation",
+    "status": "CSE167 coursework · Fall 2026",
+    "stack": "Python / Slang / Rendering",
+    "summary": "Computer graphics coursework in Python and Slang, spanning rendering, modeling, character animation and physical simulation, with hands-on ray-tracing implementations.",
+    "sections": [
+      [
+        "From mathematics to a visible result",
+        "Within the course framework, I implement sampling, coordinate transformations, textures and lighting, then connect ray intersections to shadows and reflections. This work gives me a practical foundation for understanding how a scene is rendered."
+      ],
+      [
+        "Tracing and acceleration",
+        "My Slang work includes triangle and bounding-box intersection, BVH traversal, interpolated normals, normal transforms and reflection paths. The exercises connect the mathematical model to both image behavior and the amount of work required to produce it."
+      ],
+      [
+        "Animation, modeling & physical simulation",
+        "The Fall 2026 course extends from rendering to modeling and motion: forward and inverse kinematics, rigging and skinning, position-based dynamics, collision detection and response, contact constraints, and particle and cloth simulation. The syllabus also introduces rigid bodies and fluids. These describe the scope of my ongoing coursework; the gallery shows my rendering implementations to date."
+      ],
+      [
+        "Stylized rendering & production",
+        "The remaining November syllabus covers cel shading, outlines, hatching and abstraction; graphics workflows used by artists and engineers; and modern real-time rendering, including virtualized geometry and textures, temporal antialiasing and temporal reuse. A final topic connects classical graphics with generative AI."
+      ],
+      [
+        "Scenes and course scope",
+        "The gallery contains saved coursework outputs, including custom scene work. CSE167 is in progress in Fall 2026; these are implementations in a provided teaching framework, rather than a complete commercial renderer built from scratch."
+      ],
+      [
+        "C and Unix systems foundations",
+        "Alongside graphics, CSE29 developed my foundations in C and Unix systems programming. My coursework notes cover GCC compilation, Vim, command-line file operations, input/output redirection, pointers and memory representation. These foundations support my work across game systems and development tools."
+      ]
+    ],
+    "image": "graphics-dance.png",
+    "gallery": [
+      [
+        "graphics-jellyfish.png",
+        "Sampling and shape-rendering exercise"
+      ],
+      [
+        "graphics-raytrace.png",
+        "Ray-tracing coursework output"
+      ]
+    ],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "engine-and-3d-studies",
+    "name": "Unreal & 3D Studies",
+    "category": "studies",
+    "role": "Learning & prototyping",
+    "status": "Foundational practice",
+    "stack": "Unreal Blueprints / Animation / Cinema 4D",
+    "summary": "Unreal Engine character and animation practice, alongside earlier Cinema 4D study.",
+    "sections": [
+      [
+        "Unreal and Blueprints",
+        "I followed character-gameplay tutorials to implement attacks, abilities and health behavior. My notes also cover animation blueprints, locomotion graphs and UE5-to-UE4 IK animation retargeting."
+      ],
+      [
+        "Additional Unreal exposure",
+        "My Unreal foundation also includes exposure to Gameplay Ability System, Level Sequencer, World Partition and Data Layers, and multiplayer synchronization. These are areas I have encountered while learning; I continue to build on that foundation."
+      ],
+      [
+        "Cinema 4D",
+        "I have studied Cinema 4D. This is part of my 3D foundation; no separate modeling reel or finished C4D project is presented here."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "quantitative-studies",
+    "name": "Optimization",
+    "category": "studies",
+    "role": "Mathematics into code",
+    "status": "MATH 173A · Fall 2025",
+    "stack": "Python / NumPy / Gradient descent",
+    "summary": "Optimization methods for data science. I turn the mathematics into working code: a least-squares objective and its gradient, a step size taken from the problem's own curvature, and a stopping rule, written in NumPy.",
+    "sections": [
+      [
+        "From the page to the program",
+        "One assignment fits an ellipse to data by least squares. I wrote the objective and its gradient, set the step from the norm of the system matrix, and ran gradient descent to a tolerance of 1e-10."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "programming-studies",
+    "name": "Algorithms & Data Structures",
+    "category": "studies",
+    "role": "Coursework implementation",
+    "status": "CSE 12 · CSE 100R · CSE 101",
+    "stack": "Java / C++ / Hash tables / Heaps",
+    "summary": "Data structures written from scratch in Java: array and linked lists, iterators, hash tables, stacks and queues, heaps, binary search trees and sorting. Then advanced data structures in C++, and the design and analysis of algorithms.",
+    "sections": [
+      [
+        "Built by hand",
+        "In CSE 12 I implemented each structure myself: ArrayList, linked list and iterator, hash table, stack and queue, heap and priority queue, binary search tree and sorting."
+      ],
+      [
+        "Further",
+        "CSE 100R continued with advanced data structures in C++, and CSE 101 with the design and analysis of algorithms."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "game-sales-proposal",
+    "name": "Data Science",
+    "category": "studies",
+    "role": "Research question, data wrangling, modeling & analysis",
+    "status": "COGS 108 final project · Winter 2026",
+    "stack": "Python / scikit-learn / CatBoost",
+    "summary": "A five-person data-science project: can what is known before release predict whether a game lands in the top 25% of its year's global sales? 16,291 games, a train-on-the-past, test-on-the-future split, and a CatBoost model reaching 0.85 ROC-AUC. I wrote the research question, the data wrangling, the exploratory analysis, the modeling and assessment, and the conclusion.",
+    "sections": [
+      [
+        "Question",
+        "Sales are not comparable across years, so success is defined within each release year: is the game in the top quarter of that year's global sales? The predictors are the things known before launch: release year, platform, genre and publisher."
+      ],
+      [
+        "Models and evaluation",
+        "Logistic regression, random forest and CatBoost, trained on games released from 1995 to 2014 and tested on 2015 and 2016, with a five-fold cross-validation as a robustness check. CatBoost was the strongest: accuracy 0.81, F1 0.61, ROC-AUC 0.85 on the later years."
+      ],
+      [
+        "What it showed",
+        "Pre-release metadata carry real signal, and clear limits: marketing, franchise strength, pricing and reviews are not in the data. The models work as an early screening tool, not as an explanation of why games sell."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [
+      [
+        "Read the project on GitHub",
+        "https://github.com/COGS108/Group140_WI26"
+      ]
+    ],
+    "archive": true
+  },
+  {
+    "slug": "business-case",
+    "name": "Business Case Competition",
+    "category": "studies",
+    "role": "Team participant",
+    "status": "School competition materials",
+    "stack": "Market analysis / Positioning / Presentation",
+    "summary": "A team business-case exercise involving a simulated Tesla/Ferrari alliance, product positioning and an elevator-pitch presentation.",
+    "sections": [
+      [
+        "Team deliverables",
+        "The archive includes a collaboration proposal and presentation materials covering a simulated business partnership and product concept. This was a school competition scenario, not client work for either company."
+      ],
+      [
+        "Related study",
+        "Earlier UCLA Economics Summer Institute coursework also forms part of my economics learning background."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "open-source",
+    "name": "Open-source Contributions",
+    "category": "software",
+    "role": "Pull request author",
+    "status": "Submitted proposals · Not merged",
+    "stack": "Git / Code review / Documentation",
+    "summary": "Proposed OpenClaw changes involving documentation, setup and developer workflows. These submissions are recorded as unmerged proposals, not adopted upstream features.",
+    "sections": [
+      [
+        "Problems and proposed changes",
+        "My submissions covered areas including localized documentation redirects, connection guidance, setup/status messaging and related developer-workflow changes. Working through a proposed change means understanding the existing system, making the change explainable, and preparing it for review."
+      ],
+      [
+        "Current status",
+        "As of November 16, 2026, all seven recorded pull requests were closed without merging. Several represented successive versions of the same effort. They document attempted contributions and review participation, not seven independently adopted features or project maintainership."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [
+      [
+        "View an example pull request",
+        "https://github.com/openclaw/openclaw/pull/49913"
+      ]
+    ],
+    "archive": true
+  },
+  {
+    "slug": "degree-planner",
+    "name": "UCSD Degree Planner",
+    "category": "software",
+    "role": "Product design & development",
+    "status": "Personal planning tool",
+    "stack": "React / TypeScript · Course planning",
+    "summary": "A personal tool connecting degree requirements, course choices, academic terms and credit progress in an editable, persistent plan.",
+    "sections": [
+      [
+        "Planning across several fields",
+        "I built this tool to organize the moving parts of a multi-field degree plan: courses, requirements, terms and completion status. It turns a collection of constraints and notes into a plan that can be reviewed and changed."
+      ],
+      [
+        "Editable and persistent",
+        "The interface supports editing courses, assigning terms and statuses, checking grouped requirements and credit progress, and following official source links. Local persistence, schema migration and JSON export preserve the plan as the tool evolves."
+      ],
+      [
+        "Scope",
+        "This is a personal planning application, not UC San Diego’s official degree-audit system. Requirements and prerequisites should still be checked with the university."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "receipt-extraction",
+    "name": "FMGate — Receipt Extraction",
+    "category": "ai",
+    "role": "Prototype development & evaluation",
+    "status": "Paused technical prototype",
+    "stack": "Swift · Vision OCR · Foundation Models",
+    "summary": "A technical prototype exploring how OCR, rules and structured on-device extraction can turn receipt text into reviewable fields.",
+    "sections": [
+      [
+        "Validate before expanding",
+        "The project asks whether receipt data can be extracted reliably enough to justify a larger document product. I built around a small, explicit set of fields and an evaluation workflow, rather than treating model output as automatically correct."
+      ],
+      [
+        "A baseline and a model route",
+        "The implementation includes Vision OCR, text-line processing, rule-based amount/date parsing, structured receipt fields and a Foundation Models integration path. Small-sample baseline checks helped identify which fields were easier or harder to recover."
+      ],
+      [
+        "Current stage",
+        "The initial prototype was paused. A completed model-versus-baseline comparison and a released document-management app are not claimed here."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "machine-learning",
+    "name": "Machine Learning — CSE151A",
+    "category": "ai",
+    "role": "Coursework & experiments",
+    "status": "Completed course · Spring 2026",
+    "stack": "Python · Classification · Experimental evaluation",
+    "summary": "Machine-learning coursework with hands-on classification experiments, distance comparisons and error analysis.",
+    "sections": [
+      [
+        "Learning from model behavior",
+        "My CSE151A work includes handwritten-digit classification, nearest-neighbor methods, L1/L2 distance comparisons, confusion matrices and error rates. The exercises connect an algorithm to the mistakes it makes on actual examples."
+      ],
+      [
+        "A foundation for AI work",
+        "This course complements my AI applications and production-workflow experience. I have also used PyTorch, and I am continuing to connect machine-learning fundamentals with practical software and game-development work."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "bauhinia-ai",
+    "name": "Bauhinia AI — Game Production",
+    "category": "ai",
+    "role": "AI Engineering Intern",
+    "status": "Internship · Jul–Sep 2026",
+    "stack": "AI game production · Editors · Workflow Packs · MCP",
+    "summary": "Production tooling and playable content for an AI game-development platform, connecting planning, editing, agent execution, human review and delivery.",
+    "sections": [
+      [
+        "The whole production process",
+        "At Bauhinia AI, I worked across the tools and content of an AI game-production platform. The team’s work connected creative briefs, editing and administrative interfaces, automated execution, validation, review and publishing."
+      ],
+      [
+        "My contributions",
+        "I contributed human approval checkpoints, visibility into running jobs, reusable game templates, versioned Workflow Packs, a local MCP server, and build and artifact validation. These components helped make production work inspectable and repeatable, while keeping design and release decisions visible to people."
+      ],
+      [
+        "Games and interactive content",
+        "Alongside platform work, I developed and iterated playable games and interactive character scenes, working with rules, animation, scene states and audiovisual feedback. I also worked on AI training using a collection of more than 1,000 HTML5 game source files."
+      ],
+      [
+        "What the work taught me",
+        "A generated build is the start of evaluation. Someone still needs to judge the rules, pacing and experience, revise the content, and decide whether it is ready to release. Building both content and production tools deepened my understanding of that relationship."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "internal-operations",
+    "name": "Supply & IT Service System",
+    "category": "software",
+    "role": "Software Development Intern",
+    "status": "Deployed internship project · Aug 2025",
+    "stack": "Flask / SQLAlchemy · Workflow & permissions",
+    "summary": "An internal application connecting supply requests, approvals, inventory and IT support tickets for non-technical staff.",
+    "sections": [
+      [
+        "A complete staff workflow",
+        "I built and deployed a system for tax-bureau staff to request supplies, follow approval progress and report IT problems, replacing a phone-based process. The product brings the request and its follow-through into one place."
+      ],
+      [
+        "Different roles, shared state",
+        "The application connects users and departments with permission-aware approvals, inventory updates, ticket states, data import and management views. Each role needs to understand what happened and what to do next without knowing how the underlying system works."
+      ],
+      [
+        "Why this matters to my work",
+        "This experience shaped how I build tools for other people: understand the task, make the current state clear, and support the full process rather than only the form that starts it."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  },
+  {
+    "slug": "computing-arts",
+    "name": "Computing & the Arts",
+    "category": "creative",
+    "role": "Generative pieces & typography",
+    "status": "VIS 142 · VIS 41 · VIS 159",
+    "stack": "Python / Pygame / Local LLMs / Typography",
+    "summary": "Coursework for my minor in Interdisciplinary Computing and the Arts. In VIS 142 a language model running on my own machine writes a performance text and decides the next stroke of an animation. In VIS 41 I built a typographic poster through many drafts.",
+    "sections": [
+      [
+        "Outside the Box",
+        "A Pygame animation: a red figure starts inside a frame, and a local model reads what has been drawn so far and decides where the next stroke goes, how it is drawn, its colour and its motion."
+      ],
+      [
+        "It’s alllllllllive!",
+        "A performance text in which an AI finds itself in a human body, written with a Python workflow that samples material, prompts a local model and keeps every generated draft with its settings."
+      ],
+      [
+        "Typography",
+        "A poster set entirely in type, The New Iceberg Theory, developed through repeated layout drafts in VIS 41."
+      ]
+    ],
+    "image": "",
+    "gallery": [],
+    "links": [],
+    "archive": true
+  }
+]

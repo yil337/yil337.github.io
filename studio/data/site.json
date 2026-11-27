@@ -1,0 +1,14 @@
+{
+  "name": "Yidong Li",
+  "title": "Software engineer & game developer",
+  "intro": "I’m Yidong, a UC San Diego student and the solo creator of Z Squad. I take games from rules and playable systems through production tools, release preparation and player outreach. I also build AI workflows, developer tools, and iOS and web products.",
+  "email": "yidong289@gmail.com",
+  "links": {
+    "GitHub": "https://github.com/yil337",
+    "LinkedIn": "https://www.linkedin.com/in/yidong-li-dev/",
+    "Z Squad": "https://zsquad.app/",
+    "itch.io": "https://yidongdongdongdong.itch.io/zombie-runner",
+    "Current site": "https://yil337.github.io/"
+  },
+  "projectBase": "https://yil337.github.io/projects/"
+}

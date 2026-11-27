@@ -1,0 +1,59 @@
+{
+ "education": {
+  "school": "University of California, San Diego",
+  "when": "Expected Mar 2028",
+  "gpa": "GPA 3.892 / 4.0",
+  "majors": [
+   "Mathematics–Computer Science",
+   "Economics"
+  ],
+  "minor": "Interdisciplinary Computing and the Arts",
+  "honors": "Provost Honors: Fall 2024, Winter 2025, Spring 2025"
+ },
+ "skills": [
+  {
+   "group": "Code",
+   "items": [
+    "Swift",
+    "TypeScript / JavaScript",
+    "Python",
+    "Java",
+    "C / C++",
+    "SQL"
+   ]
+  },
+  {
+   "group": "Build",
+   "items": [
+    "SpriteKit",
+    "SwiftUI",
+    "Three.js",
+    "Godot / GDScript",
+    "React",
+    "Flask",
+    "Unreal / Blueprint"
+   ]
+  },
+  {
+   "group": "Practice",
+   "items": [
+    "Gameplay systems",
+    "Content tools",
+    "Prototyping",
+    "Build validation",
+    "Feedback iteration"
+   ]
+  },
+  {
+   "group": "Tools",
+   "items": [
+    "Git",
+    "Xcode",
+    "MCP",
+    "Unix / GCC / Vim",
+    "Slang",
+    "Cinema 4D"
+   ]
+  }
+ ]
+}
