@@ -664,8 +664,55 @@ export function createDevices({ scene, content, room, renderer }) {
     moonRing.material.opacity = 0.5 + 0.2 * Math.sin(t * 2.2); plantRing.material.opacity = 0.5 + 0.2 * Math.sin(t * 2 + 1);
   });
 
+  // ---------------------------------------------------------------- the portal, where the room's door used to be
+  // The green portal from Rick and Morty, asked for by name ("exactly like it, glowing green"): a lumpy rim that never
+  // holds still, spiral arms in three flat greens, pale blobs carried round by the swirl. Its light on the room is baked.
+  const portal = new THREE.Group();
+  if (room.info.anchors.portal) {
+    const [PW0, PH0] = room.info.portal || [1.0, 1.75], PW = PW0 * 1.5, PH = PH0 * 1.3;
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, toneMapped: false,
+      uniforms: { uTime: { value: 0 }, uGain: { value: 1 }, uSize: { value: new THREE.Vector2(PW, PH) }, uRad: { value: new THREE.Vector2(PW0 / 2, PH0 / 2) } },
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `
+        varying vec2 vUv; uniform float uTime, uGain; uniform vec2 uSize, uRad;
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+        float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * noise(p); p *= 2.03; a *= 0.5; } return s; }
+        void main() {
+          vec2 q = (vUv - 0.5) * uSize / uRad;            // 1 at the portal's nominal edge
+          float r = length(q), ang = atan(q.y, q.x);
+          vec2 dir = vec2(cos(ang), sin(ang));
+          float rim = 0.9 + 0.11 * (fbm(dir * 1.7 + uTime * 0.22) - 0.5) * 2.0 + 0.03 * sin(ang * 7.0 + uTime * 1.4); // the lumpy edge, always shifting
+          float inside = smoothstep(rim, rim - 0.035, r);
+          float k = r / rim;
+          float sw = ang + 4.6 * pow(k, 0.65) - uTime * 1.25;                      // the spiral: turns faster towards the middle
+          float arms = sin(sw * 2.0 + (fbm(q * 2.6 + vec2(0.0, uTime * 0.12)) - 0.5) * 4.2) * 0.5 + 0.5;
+          float v = mix(arms, fbm(vec2(cos(sw), sin(sw)) * 1.8 + k * 2.4), 0.34) + (1.0 - k) * 0.06; // a little lighter towards the middle
+          vec3 dark = vec3(0.015, 0.26, 0.03), mid = vec3(0.13, 0.62, 0.05), pale = vec3(0.42, 0.9, 0.14); // flat, saturated greens: it is a cartoon's portal
+          vec3 col = mix(dark, mid, smoothstep(0.34, 0.38, v));
+          col = mix(col, pale, smoothstep(0.77, 0.81, v));
+          vec2 sp = vec2(sw * 1.9, k * 7.0), cell = floor(sp), f = fract(sp) - 0.5;   // pale blobs riding the swirl
+          float h = hash(cell);
+          float blob = smoothstep(0.1 + 0.2 * h, 0.04 + 0.16 * h, length(f + (vec2(hash(cell + 3.1), hash(cell + 7.7)) - 0.5) * 0.5)) * step(0.62, h) * step(0.18, k);
+          col = mix(col, vec3(0.78, 1.0, 0.45), blob);
+          col = mix(col, pale, smoothstep(0.9, 0.985, k) * 0.85);                      // a pale band just inside the edge
+          float halo = exp(-max(r - rim, 0.0) * 7.5) * 0.42;                           // and a glow that spills past it
+          vec3 outc = mix(vec3(0.16, 0.95, 0.2) * halo, col * 1.12, inside);
+          gl_FragColor = vec4(outc * uGain, max(inside, halo * uGain));
+        }`,
+    });
+    const disc = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), mat);
+    disc.layers.set(FX_LAYER); disc.renderOrder = 6;
+    portal.add(disc);
+    const at0 = A('portal'), out = at0.z > -0.5 ? new THREE.Vector3(0, 0, -1) : N; // on the south wall it faces north; anywhere else, the way the TV does
+    portal.position.copy(at0).addScaledVector(out, 0.03); portal.lookAt(portal.position.clone().add(out));
+    root.add(portal);
+    tick.push((dt, t) => { mat.uniforms.uTime.value = t; disc.rotation.z = Math.sin(t * 0.5) * 0.03; });
+  }
+
   // ---------------------------------------------------------------- power: everything comes on after the room is rendered
-  const powered = [[cd, 0.1], [moon, 0.45], [plant, 0.7]];
+  const powered = [[cd, 0.1], [moon, 0.45], [plant, 0.7], [portal, 0.95]];
   for (const [g] of powered) { g.userData.k = 0; g.visible = false; }
   return {
     root, holo, wins, caption, courses,

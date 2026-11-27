@@ -57,6 +57,10 @@ export function createScreens(content, site, about = {}) {
   surface('SCR_main', 1392, 600); surface('SCR_side', 476, 840); surface('SCR_tv', 1072, 608); surface('SCR_phone', 330, 730);
   surface('SCR_handheld', 416, 244); surface('CITY', 1280, 792); surface('IMG_whiteboard', 1200, 760);
   surface('IMG_game1', 620, 360); surface('IMG_game2', 620, 360); surface('IMG_game3', 620, 360); surface('IMG_edu', 1008, 1392); surface('IMG_skills', 1008, 1392);
+  // the favourites corner: five posters, three game covers, two small signs
+  for (let i = 1; i <= 5; i++) surface('IMG_fav' + i, 380, 560);
+  for (let i = 1; i <= 3; i++) surface('IMG_cart' + i, 340, 436);
+  surface('IMG_favshows', 992, 136); surface('IMG_favgames', 800, 120);
 
   // ---------- the main monitor ----------
   async function main(state) {
@@ -336,6 +340,27 @@ export function createScreens(content, site, about = {}) {
     c.fillStyle = '#fff'; c.font = `${Math.round(h * 0.11)}px ${PIX}`; c.fillText(content[slug]?.name || '', 22, h - 24);
   }
 
+  /** A picture as it is, filling its surface. */
+  async function picture(name, file) {
+    const { c, w, h } = surf[name];
+    const im = await img(file);
+    c.fillStyle = '#0b0e12'; c.fillRect(0, 0, w, h);
+    if (im) { const k = Math.max(w / im.width, h / im.height); c.drawImage(im, (w - im.width * k) / 2, (h - im.height * k) / 2, im.width * k, im.height * k); c.fillStyle = 'rgba(8,12,16,0.12)'; c.fillRect(0, 0, w, h); }
+  }
+  function sign(name, text) {
+    const { c, w, h } = surf[name];
+    c.fillStyle = '#0b0e12'; c.fillRect(0, 0, w, h);
+    c.fillStyle = GREEN; c.fillRect(0, 0, Math.round(h * 0.16), h);
+    c.font = `${Math.round(h * 0.56)}px ${PIX}`; c.textBaseline = 'middle'; c.textAlign = 'center';
+    if ('letterSpacing' in c) c.letterSpacing = `${Math.round(h * 0.08)}px`;
+    c.fillText(text, w / 2 + h * 0.08, h / 2 + 2);
+    if ('letterSpacing' in c) c.letterSpacing = '0px';
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  }
+  // What hangs and lies in the favourites corner (the user's own list, 2026-11-27; Marvel's Spider-Man from the fact library).
+  const FAVS = [['IMG_fav1', 'fav-breaking-bad.jpg'], ['IMG_fav2', 'fav-rick-and-morty.jpg'], ['IMG_fav3', 'fav-walking-dead.jpg'], ['IMG_fav4', 'fav-iron-man.jpg'], ['IMG_fav5', 'fav-avengers.jpg'],
+    ['IMG_cart1', 'fav-cyberpunk-2077.jpg'], ['IMG_cart2', 'fav-detroit.jpg'], ['IMG_cart3', 'fav-spider-man.jpg']];
+
   const painters = { SCR_main: main, SCR_side: side, SCR_tv: tv, SCR_phone: phone, IMG_whiteboard: whiteboard, IMG_edu: education };
   const api = {
     surf,
@@ -349,10 +374,10 @@ export function createScreens(content, site, about = {}) {
       return true;
     },
     async init({ screens, pictures }) {
-      handheld(); city(); whiteboard(); skills();
+      handheld(); city(); whiteboard(); skills(); sign('IMG_favshows', 'FAVORITE SHOWS'); sign('IMG_favgames', 'FAVORITE GAMES');
       await Promise.all([
         poster('IMG_game1', 'z-squad', 'zsquad-poster.jpg'), poster('IMG_game2', 'escape-the-horde', 'escape.jpg'), poster('IMG_game3', 'zombie-runner', 'runner.jpg'),
-        api.set('IMG_edu', { out: false }),
+        api.set('IMG_edu', { out: false }), ...FAVS.map(([n, f]) => picture(n, f)),
         api.set('SCR_main', { kind: 'boot' }), api.set('SCR_side', { kind: 'log' }), api.set('SCR_tv', { kind: 'idle' }), api.set('SCR_phone', { kind: 'home' }),
       ]);
       for (const [name, mats] of [...Object.entries(screens), ...Object.entries(pictures)]) {
