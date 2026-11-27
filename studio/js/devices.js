@@ -185,7 +185,7 @@ export function createDevices({ scene, content, room, renderer }) {
   // shape and hung dead centre; from the sofa it covered the set and stopped reading as a projection. Restored 2026-11-26.)
   const MAIN_UP = 0.1, MAIN_D = 0.6; // the screens hang close to the wall: from the sofa there is air around them
   const GAMES = {
-    'z-squad': { main: { video: 'assets/video/zsquad.mp4', ar: 16 / 9, w: 1.7 }, left: ['zsquad-1', 'zsquad-3', 'zsquad-hero'], right: ['zsquad-2', 'zsquad-5', 'zsquad-4'] },
+    'z-squad': { main: { video: 'assets/video/zsquad.mp4', still: 'zsquad-hero', ar: 16 / 9, w: 1.7 }, left: ['zsquad-1', 'zsquad-3', 'zsquad-hero'], right: ['zsquad-2', 'zsquad-5', 'zsquad-4'] },
     'escape-the-horde': { main: { img: 'escape-1', ar: 1280 / 678, w: 1.7 }, left: ['escape-2'], right: ['escape-3'] },
     partybox: { portrait: ['party-1', 'party-2', 'party-3', 'party-4'] },
     'zombie-runner': { main: { img: 'runner-1', ar: 16 / 9, w: 1.6, pixel: true } },
@@ -212,10 +212,19 @@ export function createDevices({ scene, content, room, renderer }) {
       const w = cfg.main.w, h = w / cfg.main.ar;
       if (cfg.main.video) {
         const v = document.createElement('video');
-        v.src = cfg.main.video; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-        map = new THREE.VideoTexture(v);
-        map.colorSpace = THREE.SRGBColorSpace;
-        v.addEventListener('loadedmetadata', () => { if (v.videoWidth) for (const o of grp.screens[0].children) o.scale.y = (w / (v.videoWidth / v.videoHeight)) / h; }); // the frame takes the video's own shape
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+        for (const a of ['muted', 'playsinline', 'webkit-playsinline']) v.setAttribute(a, ''); // phones read the attributes, and will not play a video inline without them
+        v.src = cfg.main.video;
+        const film = new THREE.VideoTexture(v);
+        film.colorSpace = THREE.SRGBColorSpace;
+        map = cfg.main.still ? shot(cfg.main.still) : film; // a still holds the screen until the film is really running (a phone may refuse to start it)
+        const live = () => { // the film is running: the frame takes its shape and shows it
+          const sc = grp.screens[0];
+          if (!v.videoWidth || v.readyState < 2 || !sc || sc.userData.mat.map === film) return;
+          for (const o of sc.children) o.scale.y = (w / (v.videoWidth / v.videoHeight)) / h;
+          sc.userData.mat.map = film; sc.userData.mat.needsUpdate = true;
+        };
+        v.addEventListener('playing', live); v.addEventListener('timeupdate', live);
         holo.video = v; grp.video = v;
       } else map = shot(cfg.main.img, cfg.main.pixel);
       const s = makeScreen(map, w, h);
@@ -242,6 +251,14 @@ export function createDevices({ scene, content, room, renderer }) {
     for (const s of grp.screens) { s.userData.home = s.position.clone(); root.add(s); }
     holo.groups[slug] = grp;
   }
+  /** Call from inside a press or tap: a phone only lets a video start from one, and after that it may be started freely. */
+  holo.unlock = () => {
+    const v = holo.video;
+    if (!v || holo.unlocked) return;
+    holo.unlocked = true;
+    const p = v.play();
+    if (p && p.then) p.then(() => { if (holo.active !== 'z-squad') v.pause(); }).catch(() => { holo.unlocked = false; });
+  };
   holo.show = (slug) => {
     if (slug === holo.active) return false;
     holo.active = slug;

@@ -41,7 +41,8 @@ export function initUI(api) {
     speech.hidden = !full && !cue;
     cueEl.hidden = !cue; cueEl.replaceChildren(...(cue ? [h('span', { text: cue }), h('i', { 'aria-hidden': 'true', text: '▼' })] : []));
     linksEl.hidden = !links.length;
-    linksEl.replaceChildren(...links.map(([t, u]) => h('a', { href: u, target: u.startsWith('mailto:') ? null : '_blank', rel: 'noopener', text: t, onpointerenter: () => api.tick(), onclick: () => api.tock() })));
+    linksEl.replaceChildren(...links.map(([t, u]) => h('a', { href: u, target: u.startsWith('mailto:') ? null : '_blank', rel: 'noopener', text: t, onpointerenter: () => api.tick(), onclick: (e) => { api.tock(); if (e.detail > 0) e.currentTarget.blur(); } }))); // a link opened with the pointer gives up focus: coming back to the tab, its focus ring otherwise stays on
+
     typed.textContent = ''; rest.textContent = full; // the untyped part keeps its room, so nothing jumps as the line fills in
     if (!full) return 0;
     const stepMs = api.reduceMotion ? 0 : full.length > 140 ? 15 : 22; // longer speeches are typed faster, so nobody waits

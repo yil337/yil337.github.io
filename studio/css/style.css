@@ -18,6 +18,9 @@ a { color: inherit; }
 
 /* outlined type: readable over anything in the room */
 .bar, .speech, .title, .rail-label, .foot, .gate { -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 0 2px 0 var(--ink); }
+/* A link that has been visited does not inherit the outline's colour in Chrome: its outline falls back to the text
+   colour and the word fills in to a blob. So every link names the outline colour itself, visited or not. */
+a, a:link, a:visited { -webkit-text-stroke-color: var(--ink); }
 
 .bar { position: absolute; inset: 0 0 auto 0; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); font-family: var(--pixel); }
 .brand { display: flex; align-items: baseline; gap: 14px; min-width: 0; }

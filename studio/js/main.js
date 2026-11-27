@@ -30,7 +30,9 @@ const lite = Math.min(screen.width, screen.height) < 760 || (navigator.hardwareC
 // Resolution follows a pixel budget: every post pass costs in proportion to the pixels drawn.
 const PIXELS = lite ? 1.4e6 : 2.6e6;
 let quality = 1;
-const dprFor = (w, h) => Math.max(0.75, Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 1.75, Math.sqrt(PIXELS / Math.max(1, w * h))) * quality);
+// A phone has few CSS pixels, so the budget already allows it two device pixels to each; capped lower than that it
+// looked soft on its dense screen. If the frame rate cannot be held, watchPace() gives resolution back a step at a time.
+const dprFor = (w, h) => Math.max(0.75, Math.min(window.devicePixelRatio || 1, lite ? 2 : 1.75, Math.sqrt(PIXELS / Math.max(1, w * h))) * quality);
 renderer.setPixelRatio(1);
 renderer.setSize(Math.max(1, innerWidth), Math.max(1, innerHeight));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -431,8 +433,10 @@ function start(withSound = true) {
   if (started) return;
   started = true;
   if (!withSound) { soundOn = false; sfx.sfx.enabled = false; ui.soundOff(); } else sfx.unlock().then(() => sfx.boot());
+  devices.holo.unlock(); // this press is also what lets a phone play the game footage later
 }
 ui.ready(start);
+addEventListener('pointerdown', () => devices.holo.unlock()); // and any later press, if the gate was skipped
 if (query.has('beat') || query.has('nogate')) { ui.skipGate(); started = true; } // development: straight in; sound unlocks on the first click
 
 // ---------- development hooks ----------
