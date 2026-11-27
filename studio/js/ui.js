@@ -31,9 +31,12 @@ export function initUI(api) {
   const text = h('p', { class: 'says' }, typed, rest);
   const cueEl = h('p', { class: 'cue', hidden: true });
   const linksEl = h('p', { class: 'links', hidden: true });
-  const speech = h('div', { class: 'speech', role: 'status', 'aria-live': 'polite', hidden: true }, text, linksEl, cueEl);
-  let typing = null;
-  function say(lines, cue, links = [], big = false, contact = false, width = 0) { // width: a narrower column for a stop with less room beside the guide
+  const seat = h('i', { class: 'seat', 'aria-hidden': 'true' }), headEl = h('div', { class: 'head', hidden: true }); // docked in an upright window: room for the guide at the top right, and the work's title over the words
+  const speech = h('div', { class: 'speech', role: 'status', 'aria-live': 'polite', hidden: true }, seat, headEl, text, linksEl, cueEl);
+  let typing = null, bigHead = 1;
+  function say(lines, cue, links = [], big = false, contact = false, width = 0, head = null) { // width: a narrower column for a stop with less room beside the guide; head: { name, strip, count } over the docked words
+    headEl.hidden = !head; // a long name is set smaller, so it stays on one line beside the guide
+    headEl.replaceChildren(...(head ? [h('b', { text: head.name, style: `font-size:${Math.max(20, Math.min(Math.round(30 * bigHead), Math.floor((innerWidth - 28 - 64 * bigHead) / (head.name.length * 0.53))))}px` }), h('div', { class: 'strips' }, head.count ? h('em', { text: head.count }) : null, head.strip.map((t) => h('span', { text: t })))] : []));
     if (width) speech.style.setProperty('--speech-w', width + 'px'); else speech.style.removeProperty('--speech-w');
     clearInterval(typing);
     speech.classList.toggle('big', big); speech.classList.toggle('contact', contact);
@@ -114,11 +117,21 @@ export function initUI(api) {
     skipGate() { gate.dataset.skip = '1'; gate.remove(); },
     soundOff() { soundBtn.setAttribute('aria-pressed', 'false'); soundBtn.lastChild.textContent = 'Sound off'; },
     loading(t) { loaderText.textContent = t; },
+    upright(on, k = 1) { ui.classList.toggle('upright', on); ui.style.setProperty('--k', k); bigHead = k; }, // k: how much larger than a phone the window is (a tablet held upright)
     title(on) { title.hidden = false; title.classList.toggle('on', on); },
     /** Put what I say beside the guide. x, y: the guide on screen in CSS pixels; r: its radius. */
-    bubbleAt(x, y, r, where = 0) { // where: the guide's place in the frame, -1 left to 1 right; the words go on the side with more room
+    bubbleAt(x, y, r, where = 0, dock = null) { // where: the guide's place in the frame, -1 left to 1 right; the words go on the side with more room. dock: the top of the docked words in an upright window
+      ui.classList.toggle('docked', dock != null);
+      if (dock != null) {
+        if (speech.dataset.side !== 'dock') speech.dataset.side = 'dock';
+        const tf = `translate(14px, ${dock}px)`;
+        if (speech.style.transform !== tf) { speech.style.transform = tf; ui.style.setProperty('--dock', dock + 'px'); }
+        const tall = speech.offsetHeight; // the shade behind the words is as tall as they are, and the room shows again below
+        if (tall !== speech._tall) { speech._tall = tall; ui.style.setProperty('--dock-h', tall + 'px'); }
+        return;
+      }
       const w = speech.offsetWidth || 260, hgt = speech.offsetHeight || 60, W = innerWidth, H = innerHeight, gap = 18;
-      const side = W < 760 || Math.abs(where) < 0.3 ? 'below' : where > 0 ? 'left' : 'right';
+      const side = (W < 760 && W < H * 1.2) || Math.abs(where) < 0.3 ? 'below' : where > 0 ? 'left' : 'right'; // a small phone held sideways is narrow but not upright: the words still go beside the guide
       let bx, by;
       if (side === 'below') { bx = x - w / 2; by = y + r + gap; if (by + hgt > H - 52) by = y - r - gap - hgt; } else { bx = side === 'left' ? x - r - gap - w : x + r + gap; by = y - hgt / 2; }
       bx = Math.max(14, Math.min(W - w - 14, bx)); by = Math.max(60, Math.min(H - hgt - 50, by));

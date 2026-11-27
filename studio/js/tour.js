@@ -27,7 +27,7 @@ export const EDU_SLOTS = { x: 60, y: 1064, w: 128, h: 190, gap: 24, W: 1008, H: 
 
 // Where the guide hovers at each stop, relative to the camera: d metres ahead, x and y as fractions of the half view.
 const BOT = {
-  intro: { d: 1.55, x: 0.0, y: 0.12, s: 1.2 }, intro2: { d: 1.45, x: -0.56, y: 0.2, s: 1.0 },
+  intro: { d: 1.55, x: 0.0, y: 0.12, s: 1.2 }, intro2: { d: 1.45, x: -0.56, y: 0.2, s: 1.0, nx: 0, ny: 0.58 },
   games: { d: 1.1, x: 0.82, y: -0.66, s: 0.5 }, board: { d: 0.9, x: 0.82, y: -0.72, s: 0.45 },
   screen: { d: 0.9, x: 0.8, y: -0.54, s: 0.5 }, city: { d: 0.8, x: 0.8, y: -0.04, s: 0.45 },
   edu: { d: 0.8, x: 0.8, y: 0.5, s: 0.5 }, skills: { d: 0.8, x: 0.78, y: -0.1, s: 0.5 }, pano: { d: 1.25, x: -0.5, y: -0.26, s: 0.8 },
@@ -136,6 +136,15 @@ export function screensFor(beat, content) {
     SCR_main: beat.kind === 'app' && p ? { kind: 'dock', slug: p.slug } : { kind: 'boot' },
     SCR_side: beat.kind === 'app' && p ? { kind: 'project', slug: p.slug } : { kind: 'log' },
   };
+}
+
+/** The title that heads the docked words in an upright window: the work's name, what I was on it, and its place in its group. */
+export function headFor(beat, content) {
+  const p = beat.card && content[beat.card];
+  if (!p) return null;
+  const count = beat.n ? `${beat.k}/${beat.n}` : '';
+  if (beat.kind === 'job') { const n = BOARD[beat.card] || {}; return { name: n.org || p.name, strip: [p.role, n.when].filter(Boolean), count }; }
+  return { name: p.name, strip: (beat.strip || [p.role, p.status].filter(Boolean).join('  ·  ')).split('  ·  '), count };
 }
 
 /** The plain links under what I say at a beat. */

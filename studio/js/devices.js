@@ -235,7 +235,7 @@ export function createDevices({ scene, content, room, renderer }) {
         if (!names?.length) continue;
         const sw = 0.5, sd = makeScreen(shot(names[0]), sw, sw / (16 / 9));
         sd.position.copy(at(MAIN_D + 0.4, side * 0.94, MAIN_UP + 0.2 - (side > 0 ? 0.26 : 0))); sd.rotation.y = facing(-side * 0.34);
-        Object.assign(sd.userData, { lag: side < 0 ? 0.14 : 0.26, cycle: names.map((n) => shot(n)), at: 0, every: 4.2, clock: side < 0 ? 0 : 2.1 });
+        Object.assign(sd.userData, { lag: side < 0 ? 0.14 : 0.26, cycle: names.map((n) => shot(n)), at: 0, every: 4.2, clock: side < 0 ? 0 : 2.1, side: true }); // side: left out of an upright window, which has no room either side
         grp.screens.push(sd);
       }
     } else if (cfg.portrait) { // a phone game: its screens stand side by side in an arc
@@ -244,6 +244,9 @@ export function createDevices({ scene, content, room, renderer }) {
         const sd = makeScreen(shot(name), 0.42, 0.42 * (1280 / 589));
         sd.position.copy(at(edge ? MAIN_D + 0.24 : MAIN_D, a * (edge ? 0.98 : 1), MAIN_UP + (i % 2 ? 0.03 : -0.03))); sd.rotation.y = facing(-Math.sign(a) * (edge ? 0.34 : 0.1));
         sd.userData.lag = i * 0.1;
+        // an upright window shows two of them, larger and square on, each flipping between two of the four pictures
+        if (i < 2) Object.assign(sd.userData, { land: { pos: sd.position.clone(), ry: sd.rotation.y }, up: { pos: at(MAIN_D, (i - 0.5) * 0.47, MAIN_UP), ry: facing(), cycle: [shot(name), shot(cfg.portrait[i + 2] || name)] }, every: 3.6, at: 0, clock: i * 1.8 });
+        else sd.userData.side = true;
         grp.screens.push(sd);
       });
       grp.beam = beamTo(1.7, 0.82, MAIN_D, MAIN_UP);
@@ -259,12 +262,25 @@ export function createDevices({ scene, content, room, renderer }) {
     const p = v.play();
     if (p && p.then) p.then(() => { if (holo.active !== 'z-squad') v.pause(); }).catch(() => { holo.unlocked = false; });
   };
+  /** An upright window: only the screens that fit across it, set out for it. */
+  holo.setUpright = (v) => {
+    if (!!v === !!holo.upright) return;
+    holo.upright = !!v;
+    for (const grp of Object.values(holo.groups)) for (const s of grp.screens) {
+      const u = s.userData, pl = v ? u.up : u.land;
+      if (!pl) continue;
+      s.position.copy(pl.pos); s.rotation.y = pl.ry; u.home = pl.pos.clone();
+      u.cycle = pl.cycle || null; u.at = 0;
+      if (u.up.cycle) { u.mat.map = u.up.cycle[0]; u.mat.needsUpdate = true; }
+    }
+    const a = holo.active; holo.active = undefined; holo.show(a);
+  };
   holo.show = (slug) => {
     if (slug === holo.active) return false;
     holo.active = slug;
     for (const [k, grp] of Object.entries(holo.groups)) {
       const on = k === slug;
-      for (const s of grp.screens) { s.userData.goal = on ? 1 : 0; s.userData.delay = on ? 0.28 + (s.userData.lag || 0) : 0; }
+      for (const s of grp.screens) { s.userData.goal = on && !(holo.upright && s.userData.side) ? 1 : 0; s.userData.delay = on ? 0.28 + (s.userData.lag || 0) : 0; }
       if (grp.video) { if (on) grp.video.play().catch(() => {}); else grp.video.pause(); }
     }
     return true;
@@ -350,7 +366,7 @@ export function createDevices({ scene, content, room, renderer }) {
   // ---------------------------------------------------------------- windows pulled out of the monitor
   const MON = A('monitor');
   const APPS = [['subscription-sentinel', 'sentinel-1', 1, 0.56], ['multitrace', 'multitrace-1', 16 / 9, 1.0], ['gitcity', 'gitcity-1', 16 / 9, 1.0]].filter(([s]) => content[s]);
-  const wins = { list: [], active: null };
+  const wins = { list: [], active: null, tilt: 0 }; // tilt: how far the front window leans back, for a view from above
   for (const [slug, img, ar, w] of APPS) {
     const bar = 0.05, h = w / ar + bar;
     const g = new THREE.Group();
@@ -401,6 +417,7 @@ export function createDevices({ scene, content, room, renderer }) {
       if (!g.visible) continue;
       g.position.copy(u.pos); g.position.y += Math.sin(t * 0.8 + u.w * 5) * 0.004;
       g.scale.setScalar(u.scale); g.rotation.y = u.yaw;
+      u.lean = (u.lean || 0) + ((u.slug === wins.active ? wins.tilt : 0) - (u.lean || 0)) * k; g.rotation.x = u.lean;
       u.mats.forEach((m, i) => { m.opacity = u.op; m.color.copy(u.base[i]).multiplyScalar(u.dim); });
       if (u.slug === wins.active) front = g;
     }
@@ -514,13 +531,13 @@ export function createDevices({ scene, content, room, renderer }) {
   }
   /** Lay the cards out for a view. fr: { pos, f, r, u } the stop's camera and its axes, fov in degrees, aspect. */
   function dealTo(fr) {
-    const d = 1.12, hh = Math.tan(THREE.MathUtils.degToRad(fr.fov) / 2) * d, hw = hh * fr.aspect, narrow = fr.aspect < 1, n = courses.cards.length;
-    const cols = narrow ? 2 : 3, rows = Math.ceil(n / cols), gap = hh * 0.05, AR_C = CARD_W / CARD_H;
-    const availW = (narrow ? 0.92 : 0.54) * 2 * hw, availH = (narrow ? 0.54 : 0.78) * 2 * hh;
+    const d = 1.12, hh = Math.tan(THREE.MathUtils.degToRad(fr.fov) / 2) * d, hw = hh * fr.aspect, sg = fr.stage, narrow = fr.aspect < 1, n = courses.cards.length; // stage: an upright window's top half, where the cards go
+    const cols = narrow && !sg ? 2 : 3, rows = Math.ceil(n / cols), gap = hh * (sg ? 0.022 : 0.05), AR_C = CARD_W / CARD_H;
+    const availW = (sg ? sg.w : narrow ? 0.92 : 0.54) * 2 * hw, availH = (sg ? sg.h : narrow ? 0.54 : 0.78) * 2 * hh;
     let cw = (availW - (cols - 1) * gap) / cols, ch = cw / AR_C;
     if (rows * ch + (rows - 1) * gap > availH) { ch = (availH - (rows - 1) * gap) / rows; cw = ch * AR_C; }
     const gw = cols * cw + (cols - 1) * gap, gh = rows * ch + (rows - 1) * gap;
-    const cx = narrow ? 0 : hw * 0.955 - gw / 2, cy = narrow ? hh * 0.9 - gh / 2 : hh * 0.05; // in an upright window: the top half, with the guide and its words below // beside the print, towards the right of the view
+    const cx = narrow ? 0 : hw * 0.955 - gw / 2, cy = sg ? hh * sg.y : narrow ? hh * 0.9 - gh / 2 : hh * 0.05; // in an upright window: the top half, with the guide and its words below // beside the print, towards the right of the view
     Object.assign(courses, { cw, ch });
     toView.copy(fr.f).negate();
     cardView.setFromRotationMatrix(new THREE.Matrix4().makeBasis(fr.r, fr.u, toView));

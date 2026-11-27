@@ -125,6 +125,49 @@ a, a:link, a:visited { -webkit-text-stroke-color: var(--ink); }
   .rail { right: 6px; }
   .title { bottom: 26vh; }
 }
+/* A phone held upright. The room takes the top half; the work's title, what I say and the links dock under it, left
+   aligned, over a shade that keeps the furniture behind from fighting the type. The guide sits in the seat at the
+   top right of the words (main.js puts it there). */
+.seat, .head { display: none; }
+#ui::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--dock, 48%) - 34px); height: calc(var(--dock-h, 200px) + 124px); background: linear-gradient(to bottom, rgba(5, 7, 9, 0), rgba(5, 7, 9, 0.74) 68px, rgba(5, 7, 9, 0.74) calc(100% - 90px), rgba(5, 7, 9, 0)); opacity: 0; transition: opacity 0.4s, height 0.3s; }
+#ui.docked::before { opacity: 1; }
+#ui.upright::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 84px; z-index: -1; background: linear-gradient(to bottom, rgba(5, 7, 9, 0.8), rgba(5, 7, 9, 0)); } /* the header, over whatever reaches the top of the stage */
+.speech[data-side="dock"] { width: calc(100vw - 28px); max-width: none; text-align: left; font-size: calc(15px * var(--k, 1)); line-height: 1.32; }
+.speech[data-side="dock"] .seat { display: block; float: right; width: calc(60px * var(--k, 1)); height: calc(40px * var(--k, 1)); }
+.speech[data-side="dock"] .links { font-size: calc(14px * var(--k, 1)); }
+.speech[data-side="dock"] .head { display: block; margin-bottom: 9px; }
+.speech[data-side="dock"] .links { justify-content: flex-start; margin-top: 10px !important; }
+.head b { display: block; font-weight: 400; font-size: 30px; line-height: 1.08; letter-spacing: 0.02em; color: var(--orange); -webkit-text-stroke-width: 7px; text-shadow: 0 3px 0 var(--ink); }
+.strips { display: flex; flex-wrap: wrap; gap: 4px 5px; margin-top: 9px; -webkit-text-stroke: 0; text-shadow: none; font-size: calc(12px * var(--k, 1)); line-height: 1.2; }
+.strips span, .strips em { padding: 5px 8px 4px; background: var(--ink); font-style: normal; }
+.strips > :first-child { border-left: 4px solid var(--green); }
+.strips em { color: var(--green); }
+.upright .rail { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); left: 0; right: 0; transform: none; justify-content: center; }
+.upright .dots { flex-direction: row; gap: 2px; }
+.upright .dot { width: 16px; height: 18px; }
+.upright .dot::after { right: auto; left: 4px; top: 7px; width: 8px; height: 6px; }
+.upright .dot.major::after { top: 4px; height: 12px; }
+.upright .dot.on::after { left: 2px; width: 12px; }
+.upright .foot { bottom: 30px; }
+.upright .rail-label, .upright .lookhint, .upright .stats { display: none; }
+
+/* A phone held sideways: a wide window with very little height. The type comes down to fit it. */
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .speech { font-size: 14px; line-height: 1.3; max-width: min(var(--speech-w, 310px), 310px); -webkit-text-stroke-width: 4px; text-shadow: 0 2px 0 var(--ink); }
+  .speech.big { font-size: 20px; max-width: 420px; -webkit-text-stroke-width: 5px; }
+  .speech.big .cue { font-size: 20px; }
+  .speech.contact { max-width: 460px; }
+  .speech.contact .links { font-size: 17px; gap: 4px 20px; margin-top: 8px !important; }
+  .cue { font-size: 16px; margin-top: 6px !important; }
+  .cue i { font-size: 13px; }
+  .links { font-size: 13px; }
+  .title { bottom: 12vh; }
+  .title p { font-size: clamp(40px, 17vh, 84px); -webkit-text-stroke-width: 9px; }
+  .title span { margin-top: 8px; font-size: 14px; }
+  .lookhint, .rail-label { display: none; }
+  .dots { gap: 3px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .title, .loader { transition-duration: 0.01s; }
   .cue i, .loader b, .gate .press { animation: none; }

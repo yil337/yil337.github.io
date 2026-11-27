@@ -11,7 +11,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadRoom, stepReveal, createSparks, G, FX_LAYER } from './room.js';
 import { createScreens } from './screens.js';
 import { createRobot } from './robot.js';
-import { buildTour, screensFor, linksFor } from './tour.js';
+import { buildTour, screensFor, linksFor, headFor, GROUPS } from './tour.js';
 import { createDevices } from './devices.js';
 import { initUI } from './ui.js';
 import * as sfx from './sfx.js';
@@ -131,6 +131,51 @@ for (const s of room.info.stops) STOP[s.key] = { pos: new THREE.Vector3(...s.pos
 STOP.intro.fov = 72;
 STOP.intro2 = { pos: STOP.intro.pos.clone().lerp(STOP.intro.tgt, 0.12), tgt: STOP.intro.tgt.clone(), fov: 68 };
 // every other stop (games, board, screen, city, edu, skills, pano) is placed in tools/blender/build_scene.py, next to the furniture it looks at
+
+// ---------- a phone held upright ----------
+// The room is laid out for a wide window. An upright one gets a camera of its own at every stop: the thing on show
+// fills the top half, and the bottom half is left to the guide and the words (ui.js docks them there). Each subject
+// is a flat rectangle in the room: its centre, the way it faces, its width and height in metres. The camera stands
+// square in front of it, and low enough that it sits in the top half while the view stays level, so nothing keystones.
+const STAGE = { y: 0.44, h: 0.4, w: 0.92 }; // a subject's centre in the window (-1 bottom to 1 top), and the most of the window's height and width it may take. A subject can ask for a taller stage (y, h) when it is upright itself and has few words under it.
+const SEAT = { x: 43, y: 27, r: 21, d: 0.7, k: 1 }; // the guide's seat at the top right of the docked words: pixels in from the right edge and down from the dock's top, its radius, metres from the camera
+const AN = (k) => new THREE.Vector3(...room.info.anchors[k]), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const [BW, BH] = room.info.board || [1.7, 1.08];
+const HOLO = AN('tv').add(V3(-0.6, 0.1, 0)), WIN = AN('monitor').add(V3(-0.14, 0.38, 0.5)); // where devices.js hangs the projected screen and the front window
+const SUBJECT = {
+  intro: { like: 'intro', fov: 92 }, intro2: { like: 'intro2', fov: 88 }, pano: { like: 'pano', fov: 88 }, // the whole room: the same place, a taller view
+  games: { c: HOLO, n: V3(-1, 0, 0), w: 1.78, h: 1.02, d: 3.4, eye: 1.2 }, // standing behind the sofa; the lens zooms to fit, the feet stay put
+  'games:partybox': { c: HOLO, n: V3(-1, 0, 0), w: 0.96, h: 0.96, d: 3.4, eye: 1.2 },
+  screen: { c: WIN, n: V3(0, 0, 1), w: 1.05, h: 0.64, eye: 1.52 }, // over the back of the desk chair; the window leans back to face the view (devices.js)
+  'screen:subscription-sentinel': { c: WIN, n: V3(0, 0, 1), w: 0.6, h: 0.64, eye: 1.52 },
+  city: { c: AN('mat').add(V3(0.04, 0.34, -0.08)), n: STOP.city.pos.clone().sub(STOP.city.tgt).normalize(), w: 1.06, h: 1.0, oblique: true }, // the model on the mat and its window above, from the same side as the wide view
+  edu: { c: AN('edu'), n: V3(0, 0, -1), w: 0.54, h: 0.73, y: 0.3, h2: 0.54 }, courses: { c: AN('edu'), n: V3(0, 0, -1), w: 0.54, h: 0.73 },
+  skills: { c: AN('skills'), n: V3(0, 0, -1), w: 0.54, h: 0.73, y: 0.3, h2: 0.54 },
+};
+GROUPS[1][1].forEach((slug, i) => { // the whiteboard: one internship's column at a time (the columns as screens.js draws them, on a 1200 x 760 picture)
+  SUBJECT['board:' + slug] = { c: AN('board').add(V3(((36 + i * 384 + 180) / 1200 - 0.5) * BW, (0.5 - 446 / 760) * BH, 0)), n: V3(0, 0, 1), w: 0.58, h: 0.9, y: 0.36, h2: 0.5 }; // from the top of its marker box to the foot of the board
+  SUBJECT.board ||= SUBJECT['board:' + slug];
+});
+const UP = {}; // the upright stops, worked out for the window's shape
+let up = false;
+function frameUpright(a) {
+  const yUp = V3(0, 1, 0);
+  for (const [key, sj] of Object.entries(SUBJECT)) {
+    if (sj.like) { UP[key] = { pos: STOP[sj.like].pos, tgt: STOP[sj.like].tgt, fov: sj.fov }; continue; }
+    const sy = sj.y ?? STAGE.y, sh = sj.h2 ?? STAGE.h;
+    const need = Math.max(sj.w / (STAGE.w * 2 * a), sj.h / (sh * 2)); // half the height of the view where the subject stands, in metres
+    const d = sj.d || need / Math.tan(THREE.MathUtils.degToRad(sj.fov || 58) / 2), th = need / d;
+    const lift = Math.atan(sy * th); // how far above the middle of the view the subject sits
+    const pos = sj.c.clone().addScaledVector(sj.n, d);
+    if (!sj.oblique) pos.y = sj.eye ?? Math.max(0.95, sj.c.y - d * Math.tan(lift));
+    const f = sj.c.clone().sub(pos), far = f.length();
+    f.normalize().applyAxisAngle(V3(0, 0, 0).crossVectors(f, yUp).normalize(), -lift);
+    UP[key] = { pos, tgt: pos.clone().addScaledVector(f, far), fov: THREE.MathUtils.radToDeg(2 * Math.atan(th)), foot: sy - sh, tilt: Math.asin(f.y) };
+  }
+}
+const stopOf = (b) => (up && (UP[b.stop + ':' + b.card] || UP[b.stop])) || STOP[b.stop];
+const docks = (b) => up && !SUBJECT[b.stop]?.like; // at these stops the words dock under the stage; at the others they stay with the guide
+const dockTop = (b) => Math.round(((1 - (stopOf(b).foot ?? STAGE.y - STAGE.h)) / 2) * vh) + 4; // just under the stage's foot
 const shell = room.zones[0]; // the one reveal: the whole room
 
 // ---------- sound ----------
@@ -222,15 +267,17 @@ addEventListener('pointermove', (e) => { pointer.tx = (e.clientX / innerWidth) *
 // ---------- camera ----------
 const ease = (t) => t * t * t * (t * (6 * t - 15) + 10);
 const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _f = new THREE.Vector3(), _r = new THREE.Vector3(), _u = new THREE.Vector3();
-const fovFor = (fov) => { const a = vw / vh; return a >= 1.45 ? fov : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov) / 2) * Math.min(2.4, 1.45 / a))); };
+const fovFor = (fov) => { const a = vw / vh; return a >= 1.45 || up ? fov : THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov) / 2) * Math.min(2.4, 1.45 / a))); };
 function poseAt(x, pos, tgt) {
-  const i = Math.floor(x), f = ease(x - i), A = STOP[beats[wrapN(i)].stop], B = STOP[beats[wrapN(i + 1)].stop];
+  const i = Math.floor(x), f = ease(x - i), A = stopOf(beats[wrapN(i)]), B = stopOf(beats[wrapN(i + 1)]);
   pos.lerpVectors(A.pos, B.pos, f); tgt.lerpVectors(A.tgt, B.tgt, f);
   // a long move rises a little on the way, so the camera clears the furniture between stops
   const far = A.pos.distanceTo(B.pos);
   pos.y += Math.sin(Math.PI * f) * Math.min(0.28, far * 0.07);
   return mix(A.fov, B.fov, f);
 }
+/** How big the guide is at a beat. Docked, it is sized to its seat whatever the lens. */
+const botSize = (beat) => (docks(beat) ? (SEAT.r * SEAT.k * Math.tan(THREE.MathUtils.degToRad(stopOf(beat).fov) / 2) * SEAT.d) / (0.12 * (vh / 2)) : beat.bot.s ?? 1);
 /** A point in front of a stop's camera: d metres ahead, x and y as fractions of the half view. */
 function spotAt(st, d, x, y, out) {
   _f.subVectors(st.tgt, st.pos).normalize();
@@ -241,7 +288,8 @@ function spotAt(st, d, x, y, out) {
 }
 /** Where the guide hovers for a beat: a point in front of that beat's camera. */
 function botSpot(beat, out) {
-  const st = STOP[beat.stop], b = beat.bot;
+  const st = stopOf(beat), b = beat.bot;
+  if (docks(beat)) return spotAt(st, SEAT.d, 1 - (2 * SEAT.x * SEAT.k) / vw, 1 - (2 * (dockTop(beat) + SEAT.y * SEAT.k)) / vh, out); // in its seat beside the words
   if (beat.pan === 'spin' && beats[active] === beat) { // keep its place in the frame while the view turns
     camera.getWorldDirection(_f); _r.crossVectors(_f, camera.up).normalize(); _u.crossVectors(_r, _f);
     const hh2 = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * b.d;
@@ -265,23 +313,24 @@ function zoneGoals(c) {
 function arrive(i) {
   const b = beats[i];
   look.yawT = 0; look.pitchT = 0; if (b.pan !== 'spin') { look.yaw %= Math.PI * 2; }
-  const secs = ui.say(b.say, b.cue, linksFor(b, content, site), !!b.big, !!b.contact, b.bot.w ? Math.round(Math.min(440, b.bot.w * vw)) : 0);
+  const st = stopOf(b);
+  const secs = ui.say(b.say, b.cue, linksFor(b, content, site), !!b.big, !!b.contact, b.bot.w ? Math.round(Math.min(440, b.bot.w * vw)) : 0, docks(b) ? headFor(b, content) : null);
   robot.talk(secs + 0.2);
   robot.mood(b.mood || 'idle');
   ui.title(!!b.title);
   for (const [name, st] of Object.entries(screensFor(b, content))) screens.set(name, st).then((changed) => { if (changed && active >= 0 && room.screens[name]) flash[name] = 1; });
   devices.show(b);
+  devices.wins.tilt = up ? st.tilt || 0 : 0; // upright, the camera looks down over the chair: the front window leans back to face it
   if (b.kind === 'courses') { // the course cards are laid out for this stop's view, whatever the window's shape
-    const st = STOP[b.stop];
     _f.subVectors(st.tgt, st.pos).normalize(); _r.crossVectors(_f, camera.up).normalize(); _u.crossVectors(_r, _f);
-    devices.courses.show({ pos: st.pos, f: _f.clone(), r: _r.clone(), u: _u.clone(), fov: fovFor(st.fov), aspect: vw / vh });
+    devices.courses.show({ pos: st.pos, f: _f.clone(), r: _r.clone(), u: _u.clone(), fov: fovFor(st.fov), aspect: vw / vh, stage: up ? STAGE : null });
   } else devices.courses.show(null);
   if (soundOn && active >= 0) { if (b.kind === 'job') sfx.scribble(); if (b.kind === 'edu' || b.kind === 'skills') sfx.paper(); }
-  if (b.cap) { // the caption layer hangs in front of this stop's camera, facing it
-    const st = STOP[b.stop], narrow = vw / vh < 1, w = narrow ? 0.92 : b.cap.w;
+  if (b.cap && !up) { // the caption layer hangs in front of this stop's camera, facing it (upright, the title is docked with the words instead)
+    const narrow = vw / vh < 1, w = narrow ? 0.92 : b.cap.w;
     spotAt(st, b.cap.d, narrow ? 0 : b.cap.x, narrow ? -0.5 : b.cap.y, spot);
     _c.subVectors(st.pos, st.tgt).normalize().add(spot); // flat to this stop's view, so the type sits square on screen
-    devices.caption(content[b.card], b, spot, _c, w * 2 * Math.tan(THREE.MathUtils.degToRad(fovFor(st.fov)) / 2) * b.cap.d * (vw / vh));
+    devices.caption(content[b.card], b, spot, _c, w * 2 * Math.tan(THREE.MathUtils.degToRad(fovFor(st.fov)) / 2) * b.cap.d * Math.min(vw / vh, 1.75)); // in a very wide window it keeps the size it has in an ordinary one, or its last lines fall off the bottom
   } else devices.caption(null);
   if (active >= 0 && soundOn) sfx.note(i % 8);
   active = i;
@@ -340,7 +389,7 @@ function step(dt, t) {
   sfx.scanHum(!!scanning && soundOn, shell.z);
   // the guide flies ahead to the beat being approached
   const lead = beats[wrapN(Math.round(s + (sT > s + 0.02 ? 0.22 : sT < s - 0.02 ? -0.22 : 0)))];
-  robot.goTo(botSpot(lead, spot), lead.bot.s ?? 1);
+  robot.goTo(botSpot(lead, spot), botSize(lead));
   robot.lookAt(camera.position);
   robot.scan(!!scanning, scanning ? scanAt : undefined); // its beam follows the piece that just arrived
   robot.update(dt, t);
@@ -380,7 +429,7 @@ function step(dt, t) {
   // what I say stays beside the guide
   proj.copy(robot.group.position).project(camera);
   const r = (0.12 * robot.state.scale / Math.max(0.2, robot.group.position.distanceTo(camera.position))) / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * (vh / 2);
-  ui.bubbleAt((proj.x * 0.5 + 0.5) * vw, (-proj.y * 0.5 + 0.5) * vh, r, beats[i].bot.x);
+  ui.bubbleAt((proj.x * 0.5 + 0.5) * vw, (-proj.y * 0.5 + 0.5) * vh, r, beats[i].bot.x, docks(beats[i]) ? dockTop(beats[i]) : null);
 }
 function draw() { composer.render(0.016); }
 const timer = new THREE.Timer();
@@ -409,6 +458,11 @@ function frame() {
 function resize(w = innerWidth, h = innerHeight, dpr = dprFor(w, h)) {
   if (!(w > 0 && h > 0)) return;
   vw = w; vh = h;
+  const was = up;
+  up = w / h < 0.9; // a phone held upright: its own cameras and a docked layout
+  if (up) frameUpright(w / h);
+  const k = up ? Math.round(THREE.MathUtils.clamp(w / 430, 1, 1.5) * 10) / 10 : 1; // a tablet held upright: the same layout, with larger type and a larger guide
+  if (was !== up || k !== SEAT.k) { SEAT.k = k; devices.holo.setUpright(up); ui.upright(up, k); if (active >= 0) active = -1; } // the stop is set out again for the new shape
   camera.aspect = w / h; camera.updateProjectionMatrix();
   aoCamera.copy(camera); aoCamera.layers.set(0);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, w === innerWidth && h === innerHeight);
