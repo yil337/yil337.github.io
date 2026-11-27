@@ -75,12 +75,13 @@ export function createScreens(content, site, about = {}) {
       c.fillStyle = GREEN; c.fillRect(60 + c.measureText('$ ./tour --guided ').width, 120 + 6 * 54 - 30, 20, 36);
     } else if (state.kind === 'dock') { // the windows have been pulled out into the room: the monitor keeps the desktop they came from
       c.fillStyle = GREEN; c.font = `26px ${MONO}`; c.fillText('$ open ./projects --pull-out', 60, 112);
-      const apps = ['subscription-sentinel', 'multitrace', 'gitcity'].filter((k) => content[k]);
+      const apps = ['subscription-sentinel', 'multitrace', 'director-murphy', 'gitcity'].filter((k) => content[k]);
+      const gap = 28, tw = (w - 120 - (apps.length - 1) * gap) / apps.length; // the tiles share the width, however many there are
       apps.forEach((k, i) => {
-        const x = 60 + i * 430, y = 170, on = k === state.slug;
-        c.strokeStyle = on ? GREEN : LINE; c.lineWidth = on ? 6 : 3; c.setLineDash(on ? [] : [14, 10]); c.strokeRect(x, y, 390, 250); c.setLineDash([]);
-        c.fillStyle = on ? GREEN : DIM; c.font = `34px ${PIX}`; wrap(c, content[k].name, x + 22, y + 60, 350, 40, 2);
-        c.fillStyle = on ? TEXT : DIM; c.font = `22px ${MONO}`; c.fillText(on ? '▲ in front of you' : 'waiting', x + 22, y + 222);
+        const x = 60 + i * (tw + gap), y = 170, on = k === state.slug;
+        c.strokeStyle = on ? GREEN : LINE; c.lineWidth = on ? 6 : 3; c.setLineDash(on ? [] : [14, 10]); c.strokeRect(x, y, tw, 250); c.setLineDash([]);
+        c.fillStyle = on ? GREEN : DIM; c.font = `${apps.length > 3 ? 30 : 34}px ${PIX}`; wrap(c, content[k].name, x + 20, y + 60, tw - 40, 40, 2);
+        c.fillStyle = on ? TEXT : DIM; c.font = `22px ${MONO}`; c.fillText(on ? '▲ in front of you' : 'waiting', x + 20, y + 222);
       });
       c.fillStyle = DIM; c.font = `22px ${MONO}`; c.fillText(`${apps.indexOf(state.slug) + 1} / ${apps.length}`, 60, 500);
     } else if (state.kind === 'project') {

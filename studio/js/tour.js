@@ -6,7 +6,7 @@
 export const GROUPS = [
   ['Games', ['z-squad', 'escape-the-horde', 'partybox', 'zombie-runner']],
   ['Internships', ['bauhinia-ai', 'internal-operations', 'hospital-rollout']],
-  ['Projects', ['subscription-sentinel', 'multitrace', 'gitcity']],
+  ['Projects', ['subscription-sentinel', 'multitrace', 'director-murphy', 'gitcity']],
   ['Coursework', ['graphics-studies', 'machine-learning', 'game-sales-proposal', 'programming-studies', 'quantitative-studies', 'computing-arts']],
 ];
 export const COURSES = GROUPS[3][1];
@@ -97,6 +97,12 @@ export function buildTour(content) {
       say: ['MultiTrace was made for Deloitte.', 'I designed it for their AI Detective Solutions team and built it working closely with Deloitte mentors: seven AI specialists, one evidence graph, human sign-off at every stage.', 'When it ended, Deloitte called to offer me a role in Audit & Assurance.'],
       strip: 'Designed for Deloitte  ·  Ended with an offer',
       body: 'Designed for Deloitte’s AI Detective Solutions team at the 2026 Deloitte Digital Camp, in close collaboration with Deloitte mentors: seven AI specialists, twelve investigation steps and one evidence graph, with human sign-off built in. When the program ended, Deloitte called to offer me a role in Audit & Assurance.' },
+    // Director Murphy: added 2026-11-27 at the user's word ("add it after MultiTrace; write it strong, confident, pick the good parts").
+    // Facts from the project's own handoff notes and the public channel page (two episodes, 85 seconds each; the second is watched for 65.6% of its length on average).
+    { stop: 'screen', kind: 'app', card: 'director-murphy', label: 'Projects', mood: 'happy',
+      say: ['Director Murphy is my comedy series on YouTube Shorts.', 'A border collie in glasses directs an AI through soap operas, and the AI gets every instruction wrong. That is the joke.', 'I write, direct and edit every episode. Episode two holds its viewers for two thirds of its 85 seconds.'],
+      strip: 'Writer, director & editor  ·  On YouTube Shorts',
+      body: 'An original comedy series for YouTube Shorts. Murphy, a border collie in black-rimmed glasses, directs an AI through melodramas, and its misreadings are the punchline. I write every script, direct each generated shot and voice line, and cut the episodes in a Remotion pipeline I built, with my own production handbook and prompt library behind it.' },
     { stop: 'city', kind: 'app', card: 'gitcity', label: 'Projects', mood: 'happy',
       say: ['GitCity turns a repository and its Git history into a city.', 'Every file is a building with a fixed address, so you can compare commits and read the diff right on the map.', 'This one is growing on my desk.'],
       strip: 'Product direction & development  ·  Three.js · Git analysis',

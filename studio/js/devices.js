@@ -191,6 +191,7 @@ export function createDevices({ scene, content, room, renderer }) {
     'zombie-runner': { main: { img: 'runner-1', ar: 16 / 9, w: 1.6, pixel: true } },
   };
   const holo = { groups: {}, active: null, video: null };
+  const media = []; // every film in the room: a phone lets them start only from inside a press (see holo.unlock)
   function beamTo(w, h, d, up) { // faint light from the TV's four edges to the edges of the screen it throws
     const tw = TVW / 2, th = TVH / 2, pos = [], col = [];
     const P = (x, y, far) => TV.clone().addScaledVector(N, far ? d : 0.03).addScaledVector(R, x).addScaledVector(U, y + (far ? up : 0));
@@ -261,6 +262,7 @@ export function createDevices({ scene, content, room, renderer }) {
     holo.unlocked = true;
     const p = v.play();
     if (p && p.then) p.then(() => { if (holo.active !== 'z-squad') v.pause(); }).catch(() => { holo.unlocked = false; });
+    for (const m of media) { const q = m.play(); if (q && q.then) q.then(() => { if (wins.list.find((g) => g.userData.film === m)?.userData.slug !== wins.active) m.pause(); }).catch(() => {}); }
   };
   /** An upright window: only the screens that fit across it, set out for it. */
   holo.setUpright = (v) => {
@@ -365,9 +367,10 @@ export function createDevices({ scene, content, room, renderer }) {
 
   // ---------------------------------------------------------------- windows pulled out of the monitor
   const MON = A('monitor');
-  const APPS = [['subscription-sentinel', 'sentinel-1', 1, 0.56], ['multitrace', 'multitrace-1', 16 / 9, 1.0], ['gitcity', 'gitcity-1', 16 / 9, 1.0]].filter(([s]) => content[s]);
+  // Director Murphy's window is upright, like the shorts themselves, and the second episode plays in it (silent; the captions carry it).
+  const APPS = [['subscription-sentinel', 'sentinel-1', 1, 0.56], ['multitrace', 'multitrace-1', 16 / 9, 1.0], ['director-murphy', 'murphy-1', 9 / 16, 0.42, { video: 'assets/video/murphy.mp4', mini: 0.3 }], ['gitcity', 'gitcity-1', 16 / 9, 1.0]].filter(([s]) => content[s]);
   const wins = { list: [], active: null, tilt: 0 }; // tilt: how far the front window leans back, for a view from above
-  for (const [slug, img, ar, w] of APPS) {
+  for (const [slug, img, ar, w, opt = {}] of APPS) {
     const bar = 0.05, h = w / ar + bar;
     const g = new THREE.Group();
     const mk = (geo, opt) => new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, ...opt }));
@@ -382,7 +385,19 @@ export function createDevices({ scene, content, room, renderer }) {
     g.add(frame, title, pic);
     g.traverse((o) => { o.layers.set(FX_LAYER); o.renderOrder = o === frame ? 20 : 21; }); // the backing first, whatever the angle
     g.visible = false;
-    g.userData = { slug, w, h, mats: [frame.material, title.material, pic.material], base: [new THREE.Color(0xf3ead2), new THREE.Color(1, 1, 1), new THREE.Color(0.82, 0.82, 0.82)], pos: MON.clone(), posT: MON.clone(), scale: 0.2, scaleT: 0.2, op: 0, opT: 0, yaw: 0, yawT: 0, dim: 1, dimT: 1 };
+    let film = null;
+    if (opt.video) { // fetched only when its turn comes; a still stands in until the film is really running
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      for (const a of ['muted', 'playsinline', 'webkit-playsinline']) v.setAttribute(a, '');
+      v.src = opt.video;
+      const tex = new THREE.VideoTexture(v);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const live = () => { if (v.videoWidth && v.readyState >= 2 && pic.material.map !== tex) { pic.material.map = tex; pic.material.needsUpdate = true; } };
+      v.addEventListener('playing', live); v.addEventListener('timeupdate', live);
+      film = v; media.push(v);
+    }
+    g.userData = { slug, w, h, film, mini: opt.mini || 0.38, mats: [frame.material, title.material, pic.material], base: [new THREE.Color(0xf3ead2), new THREE.Color(1, 1, 1), new THREE.Color(0.82, 0.82, 0.82)], pos: MON.clone(), posT: MON.clone(), scale: 0.2, scaleT: 0.2, op: 0, opT: 0, yaw: 0, yawT: 0, dim: 1, dimT: 1 };
     root.add(g);
     wins.list.push(g);
   }
@@ -402,9 +417,10 @@ export function createDevices({ scene, content, room, renderer }) {
       const u = g.userData;
       if (k < 0) { u.posT.copy(MON); u.scaleT = 0.2; u.opT = 0; u.yawT = 0; u.dimT = 1; return; } // back into the monitor
       if (i === k) { u.posT.copy(MON).add(new THREE.Vector3(city ? 0.04 : -0.14, city ? 0.285 : 0.38, city ? 0.12 : 0.5)); u.scaleT = city ? 0.54 : 1; u.opT = 1; u.yawT = 0; u.dimT = 1; return; }
-      u.posT.copy(MON).add(new THREE.Vector3(0.7, 0.58 - slot * 0.27, 0.16)); slot++; // the others wait in a column on the right
-      u.scaleT = 0.38; u.opT = city ? 0 : 1; u.yawT = -0.4; u.dimT = 0.45;
+      u.posT.copy(MON).add(new THREE.Vector3(0.7, 0.62 - slot * 0.25, 0.16)); slot++; // the others wait in a column on the right
+      u.scaleT = u.mini; u.opT = city ? 0 : 1; u.yawT = -0.4; u.dimT = 0.45;
     });
+    for (const g of wins.list) { const v = g.userData.film; if (!v) continue; if (g.userData.slug === slug) v.play().catch(() => {}); else v.pause(); }
     return true;
   };
   tick.push((dt, t) => {

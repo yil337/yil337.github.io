@@ -347,12 +347,17 @@
     "slug": "director-murphy",
     "name": "Director Murphy",
     "category": "creative",
-    "role": "Writing, direction & production",
-    "status": "Two completed shorts",
+    "role": "Writer, director & editor",
+    "status": "Two episodes on YouTube Shorts",
     "stack": "Storyboards / Audio / Remotion",
     "image": "murphy.png",
-    "summary": "Two AI comedy shorts about a border-collie director. I handle scripts, storyboards, character and voice consistency, sound, and editing with Remotion.",
-    "links": [],
+    "summary": "An original comedy series for YouTube Shorts. Murphy, a border collie in black-rimmed glasses, directs an AI through melodramas, and its misreadings are the punchline. I write, direct and edit every episode.",
+    "links": [
+      [
+        "Watch on YouTube",
+        "https://www.youtube.com/@DirectorMurphy/shorts"
+      ]
+    ],
     "sections": [
       [
         "Writing & direction",

@@ -148,6 +148,7 @@ const SUBJECT = {
   'games:partybox': { c: HOLO, n: V3(-1, 0, 0), w: 0.96, h: 0.96, d: 3.4, eye: 1.2 },
   screen: { c: WIN, n: V3(0, 0, 1), w: 1.05, h: 0.64, eye: 1.52 }, // over the back of the desk chair; the window leans back to face the view (devices.js)
   'screen:subscription-sentinel': { c: WIN, n: V3(0, 0, 1), w: 0.6, h: 0.64, eye: 1.52 },
+  'screen:director-murphy': { c: WIN, n: V3(0, 0, 1), w: 0.46, h: 0.84, eye: 1.52, y: 0.4, h2: 0.44 }, // an upright film on an upright phone: a slightly taller stage, with room left for its three sentences and the link
   city: { c: AN('mat').add(V3(0.04, 0.34, -0.08)), n: STOP.city.pos.clone().sub(STOP.city.tgt).normalize(), w: 1.06, h: 1.0, oblique: true }, // the model on the mat and its window above, from the same side as the wide view
   edu: { c: AN('edu'), n: V3(0, 0, -1), w: 0.54, h: 0.73, y: 0.3, h2: 0.54 }, courses: { c: AN('edu'), n: V3(0, 0, -1), w: 0.54, h: 0.73 },
   skills: { c: AN('skills'), n: V3(0, 0, -1), w: 0.54, h: 0.73, y: 0.3, h2: 0.54 },
